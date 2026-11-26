@@ -17,7 +17,7 @@
     <!-- Манифест для установки приложения (PWA) -->
     <link rel="manifest" href="./manifest.json">
 
-    <!-- Движок Яндекс.Карт для живых точек по статусам из таблицы -->
+    <!-- Движок Яндекс.Карт -->
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
 
     <style>
@@ -172,7 +172,7 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        /* ШАПКА С УЧЕТОМ SAFE-AREA НА IPHONE */
+        /* ШАПКА */
         .sticky-header {
             position: sticky; top: 0; z-index: 100;
             background: var(--glass-header); 
@@ -208,7 +208,7 @@
         .install-btn { background: var(--id-badge-bg); border-color: var(--id-badge-border); color: var(--id-badge-text); }
         @media (max-width: 540px) { .btn-text-hide { display: none; } .share-btn, .install-btn { width: 38px; padding: 0; } }
 
-        /* ПОИСК И ХОТКЕЙ-БЕЙДЖ */
+        /* ПОИСК */
         .search-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
         .search-container { position: relative; flex-grow: 1; display: flex; align-items: center; min-width: 240px; }
         .search-container svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; pointer-events: none; }
@@ -229,7 +229,7 @@
         }
         .sort-select:focus { border-color: var(--wb-accent); }
 
-        /* БЫСТРЫЕ ЧИПСЫ-ФИЛЬТРЫ */
+        /* ЧИПСЫ-ФИЛЬТРЫ */
         .filter-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
         .filter-chips::-webkit-scrollbar { display: none; }
         .chip {
@@ -241,14 +241,14 @@
 
         mark.highlight { background: var(--highlight-bg); color: inherit; border-radius: 3px; padding: 0 2px; }
 
-        /* ВКЛАДКИ */
+        /* ОСНОВНЫЕ ВКЛАДКИ */
         .nav-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border-color); scrollbar-width: none; }
         .nav-tabs::-webkit-scrollbar { display: none; }
         
         .tab-button { 
             background: transparent; border: none; outline: none; color: var(--text-muted); 
-            padding: 10px 12px; margin-bottom: -1px; border-bottom: 2px solid transparent; 
-            cursor: pointer; font-weight: 600; transition: all 0.2s; font-size: 13px; 
+            padding: 10px 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; 
+            cursor: pointer; font-weight: 700; transition: all 0.2s; font-size: 13.5px; 
             white-space: nowrap; display: flex; align-items: center; gap: 6px;
         }
         .tab-button:hover { color: var(--text-main); }
@@ -256,13 +256,29 @@
         .tab-count { background: var(--border-color); color: var(--text-muted); padding: 2px 7px; border-radius: 100px; font-size: 11px; font-weight: 700; }
         .tab-button.active .tab-count { background: rgba(203, 17, 171, 0.15); color: var(--wb-accent); }
 
+        /* ПОЛОСА ПОДФИЛЬТРОВ СТАТУСА */
+        .status-subbar {
+            display: none; gap: 8px; overflow-x: auto; padding-top: 10px; scrollbar-width: none;
+            animation: fadeIn 0.2s ease;
+        }
+        .status-subbar.visible { display: flex; }
+        .status-subbar::-webkit-scrollbar { display: none; }
+        .sub-pill {
+            background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 6px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+            white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+        }
+        .sub-pill:hover { color: var(--text-main); border-color: var(--text-muted); }
+        .sub-pill.active { background: var(--id-badge-bg); color: var(--id-badge-text); border-color: var(--id-badge-border); }
+        .sub-pill .pill-cnt { font-size: 11px; opacity: 0.85; background: var(--inner-box-bg); padding: 1px 6px; border-radius: 100px; }
+
         .offline-badge {
             background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);
             font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; display: none;
         }
         .offline-badge.visible { display: inline-block; }
 
-        /* KPI ДАШБОРД НАД СЕТКОЙ */
+        /* KPI ДАШБОРД */
         .kpi-bar {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
             margin-top: 16px;
@@ -313,7 +329,7 @@
             padding: 2px 8px; border-radius: 6px; letter-spacing: 0.3px;
         }
 
-        .fav-btn { background: transparent; border: none; cursor: pointer; font-size: 22px; color: var(--text-muted); opacity: 0.6; transition: all 0.2s; padding: 2px 6px; outline: none; }
+        .fav-btn { background: transparent; border: none; cursor: pointer; font-size: 20px; color: var(--text-muted); opacity: 0.65; transition: all 0.2s; padding: 2px 5px; outline: none; }
         .fav-btn:hover { opacity: 1; transform: scale(1.1); color: #f59e0b; }
         .fav-btn.active { color: #f59e0b; opacity: 1; }
 
@@ -360,7 +376,7 @@
         .route-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--wb-gradient); color: white; border: none; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; transition: opacity 0.2s; flex-shrink: 0; }
         .route-btn:hover { opacity: 0.9; }
 
-        /* КОМПАКТНЫЙ ТАБЛИЧНЫЙ ВИД ДЛЯ ПК / ПЛАНШЕТОВ */
+        /* ТАБЛИЧНЫЙ ВИД */
         .table-wrapper { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--card-bg); }
         table.compact-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
         table.compact-table th { background: var(--inner-box-bg); color: var(--text-muted); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--border-color); white-space: nowrap; font-size: 11px; text-transform: uppercase; }
@@ -368,57 +384,99 @@
         table.compact-table tr:last-child td { border-bottom: none; }
         table.compact-table tr:hover { background: var(--inner-box-bg); cursor: pointer; }
 
-        /* ПОЛЕЗНЫЕ ТАБЛИЦЫ И ПАПКИ */
+        /* ПОЛЕЗНЫЕ ТАБЛИЦЫ, ПАПКИ И DRAG & DROP */
         .links-toolbar {
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
             margin-top: 16px; padding: 10px 14px; background: var(--card-bg); border: 1px solid var(--border-color);
             border-radius: 12px;
         }
-        .back-folder-btn {
+        .back-folder-btn, .create-folder-btn {
             background: var(--id-badge-bg); color: var(--id-badge-text); border: 1px solid var(--id-badge-border);
-            padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s;
+            padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
         }
-        .back-folder-btn:hover { opacity: 0.85; }
-        .folder-breadcrumb { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+        .back-folder-btn:hover, .create-folder-btn:hover { border-color: var(--wb-accent); opacity: 0.9; }
+        .folder-breadcrumb { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .root-drop-zone {
+            border: 2px dashed var(--border-color); border-radius: 10px; padding: 7px 14px;
+            font-size: 12.5px; font-weight: 700; color: var(--text-muted); transition: all 0.2s;
+        }
+        .root-drop-zone.drag-over {
+            border-color: var(--wb-accent); background: var(--id-badge-bg); color: var(--id-badge-text); transform: scale(1.02);
+        }
 
         .folder-card {
-            background: var(--card-bg); border: 1px solid var(--id-badge-border); border-radius: 16px;
+            --folder-color: #cb11ab;
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
             padding: 20px; display: flex; flex-direction: column; cursor: pointer;
             transition: all 0.2s ease; position: relative; overflow: hidden;
-            background-image: linear-gradient(145deg, rgba(203, 17, 171, 0.06) 0%, transparent 65%);
+            box-shadow: inset 0 4px 0 0 var(--folder-color);
         }
-        .folder-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--wb-accent); }
-        .folder-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .folder-icon-wrap { font-size: 30px; line-height: 1; }
+        .folder-card::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(circle at top left, var(--folder-color), transparent 70%);
+            opacity: 0.1; transition: opacity 0.2s;
+        }
+        .folder-card:hover { transform: translateY(-3px); box-shadow: inset 0 4px 0 0 var(--folder-color), var(--shadow-hover); border-color: var(--folder-color); }
+        .folder-card.drag-over {
+            border: 2px dashed var(--folder-color); transform: scale(1.03);
+            box-shadow: 0 0 24px rgba(203, 17, 171, 0.35);
+        }
+        .folder-card.drag-over::after { opacity: 0.24; }
+
+        .folder-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: relative; z-index: 1; }
+        .folder-icon-badge {
+            width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; background: color-mix(in srgb, var(--folder-color) 20%, transparent);
+            border: 1px solid color-mix(in srgb, var(--folder-color) 45%, transparent);
+        }
+        .folder-top-right { display: flex; align-items: center; gap: 6px; }
         .folder-count-pill {
-            font-size: 11px; font-weight: 800; color: var(--id-badge-text); background: var(--id-badge-bg);
-            border: 1px solid var(--id-badge-border); padding: 3px 9px; border-radius: 100px;
+            font-size: 11px; font-weight: 800; color: var(--text-main);
+            background: color-mix(in srgb, var(--folder-color) 22%, transparent);
+            border: 1px solid color-mix(in srgb, var(--folder-color) 45%, transparent);
+            padding: 3px 9px; border-radius: 100px;
         }
-        .folder-card h3 { margin: 0 0 8px 0; font-size: 17px; font-weight: 800; color: var(--text-main); }
-        .folder-preview { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 14px; flex-grow: 1; }
-        .folder-open-label { font-size: 13px; font-weight: 700; color: var(--wb-accent); margin-top: auto; }
+        .folder-edit-btn {
+            background: var(--inner-box-bg); border: 1px solid var(--border-color); color: var(--text-muted);
+            width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 13px;
+            display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+        }
+        .folder-edit-btn:hover { color: var(--text-main); border-color: var(--folder-color); }
+
+        .folder-card h3 { margin: 0 0 8px 0; font-size: 17px; font-weight: 800; color: var(--text-main); position: relative; z-index: 1; }
+        .folder-preview { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 14px; flex-grow: 1; position: relative; z-index: 1; }
+        .folder-open-label { font-size: 13px; font-weight: 700; color: var(--folder-color); margin-top: auto; position: relative; z-index: 1; }
 
         .link-card {
             background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
             padding: 20px; display: flex; flex-direction: column; text-decoration: none; color: inherit;
             transition: all 0.2s ease; cursor: pointer; position: relative;
         }
+        .link-card[draggable="true"] { cursor: grab; }
+        .link-card.dragging { opacity: 0.45; transform: scale(0.97); }
         .link-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--wb-accent); }
         .link-card.locked-card { opacity: 0.72; border-style: dashed; }
         .link-card.locked-card:hover { border-color: #ef4444; transform: none; }
-        .link-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .link-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
         .link-card-title-wrap { display: flex; align-items: center; gap: 12px; }
         .link-card-icon { font-size: 26px; flex-shrink: 0; }
         .link-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+        .link-card-actions-top { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+        .link-move-btn {
+            background: transparent; border: none; cursor: pointer; font-size: 16px; color: var(--text-muted);
+            opacity: 0.65; padding: 3px 5px; border-radius: 6px; transition: all 0.15s;
+        }
+        .link-move-btn:hover { opacity: 1; background: var(--inner-box-bg); }
         .link-folder-tag {
-            display: inline-block; font-size: 11px; font-weight: 700; color: var(--text-muted);
+            display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--text-main);
             background: var(--inner-box-bg); border: 1px solid var(--border-color);
             padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content;
         }
         .link-card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; flex-grow: 1; }
-        .link-card-action { font-size: 13px; font-weight: 700; color: var(--wb-accent); margin-top: auto; }
-        .link-card.locked-card .link-card-action { color: var(--text-muted); }
+        .link-card-action { font-size: 13px; font-weight: 700; color: var(--wb-accent); margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+        .drag-hint { font-size: 11px; color: var(--text-muted); font-weight: 600; opacity: 0.7; }
 
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center; }
         .cross-tab-btn {
@@ -428,12 +486,17 @@
         }
         .cross-tab-btn:hover { border-color: var(--wb-accent); }
 
+        /* ПАНЕЛЬ КАРТЫ */
+        .map-controls-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; margin-bottom: 10px; }
+        .map-controls-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .map-chips-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
         .footer-copyright { text-align: center; margin-top: auto; padding-top: 32px; padding-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); opacity: 0.5; }
 
         #toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: var(--text-main); color: var(--bg-color); padding: 11px 22px; border-radius: 100px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: bottom 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 6000; white-space: nowrap; }
         #toast.show { bottom: calc(28px + env(safe-area-inset-bottom)); }
 
-        /* МОДАЛЬНОЕ ОКНО С ПОДДЕРЖКОЙ СВАЙПА НА IPHONE */
+        /* МОДАЛЬНЫЕ ОКНА */
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2000; display: none; opacity: 0; transition: opacity 0.25s ease; }
         .modal-overlay.active { opacity: 1; }
 
@@ -464,7 +527,42 @@
         .modal-list-title { font-size: 12px; color: var(--text-muted); }
         .modal-list-value { font-size: 13.5px; font-weight: 700; color: var(--text-main); text-align: right; word-break: break-word; max-width: 65%; }
         
-        .btn-copy-big { width: 100%; background: var(--wb-gradient); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-copy-big { width: 100%; background: var(--wb-gradient); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-danger-outline {
+            width: 100%; margin-top: 10px; background: rgba(239, 68, 68, 0.1); color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3); padding: 11px; border-radius: 12px;
+            font-size: 13.5px; font-weight: 700; cursor: pointer;
+        }
+
+        /* ФОРМА НАСТРОЙКИ ПАПКИ */
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+        .form-input {
+            width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border-color);
+            background: var(--bg-color); color: var(--text-main); font-size: 14px; font-weight: 600; outline: none;
+        }
+        .form-input:focus { border-color: var(--wb-accent); }
+        .color-palette { display: flex; gap: 8px; flex-wrap: wrap; }
+        .color-swatch {
+            width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 3px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .color-swatch.active { border-color: var(--text-main); transform: scale(1.12); }
+        .icon-palette { display: flex; gap: 6px; flex-wrap: wrap; }
+        .icon-swatch {
+            width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-color);
+            background: var(--inner-box-bg); font-size: 19px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+        }
+        .icon-swatch.active { border-color: var(--wb-accent); background: var(--id-badge-bg); transform: scale(1.06); }
+
+        .move-folder-list { display: flex; flex-direction: column; gap: 8px; }
+        .move-folder-option {
+            background: var(--inner-box-bg); border: 1px solid var(--border-color); border-radius: 11px;
+            padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; font-size: 14px; font-weight: 700; color: var(--text-main); transition: all 0.15s;
+        }
+        .move-folder-option:hover { border-color: var(--wb-accent); }
 
         @media (min-width: 768px) {
             .swipe-pill { display: none; }
@@ -533,6 +631,7 @@
         </div>
 
         <nav class="nav-tabs" id="tabsContainer" role="tablist"></nav>
+        <div class="status-subbar" id="statusSubBar"></div>
     </div>
 
     <div class="content-padding">
@@ -543,6 +642,7 @@
     </div>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО ИНФОРМАЦИИ О СКЛАДЕ -->
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true"></div>
 <div class="modal-bottom" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="swipe-pill"></div>
@@ -555,6 +655,39 @@
     <button class="btn-copy-big" id="btnCopyMain">📋 Скопировать всю карточку</button>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ / НАСТРОЙКИ ПАПКИ -->
+<div class="modal-bottom" id="folderModal" role="dialog" aria-modal="true">
+    <div class="swipe-pill"></div>
+    <div class="modal-header">
+        <h3 class="modal-title" id="folderModalTitle">Новая папка</h3>
+        <button class="close-modal" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="form-group">
+        <label class="form-label" for="folderNameInput">Название папки</label>
+        <input type="text" id="folderNameInput" class="form-input" placeholder="Например: Аналитика СГТ">
+    </div>
+    <div class="form-group">
+        <label class="form-label">Цвет папки</label>
+        <div class="color-palette" id="folderColorPalette"></div>
+    </div>
+    <div class="form-group">
+        <label class="form-label">Иконка папки</label>
+        <div class="icon-palette" id="folderIconPalette"></div>
+    </div>
+    <button type="button" class="btn-copy-big" id="btnSaveFolder">💾 Сохранить папку</button>
+    <button type="button" class="btn-danger-outline" id="btnDeleteFolder" style="display:none;">🗑️ Удалить папку (таблицы останутся в общем списке)</button>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПЕРЕМЕЩЕНИЯ ТАБЛИЦЫ -->
+<div class="modal-bottom" id="moveLinkModal" role="dialog" aria-modal="true">
+    <div class="swipe-pill"></div>
+    <div class="modal-header">
+        <h3 class="modal-title" id="moveLinkModalTitle">Переместить таблицу</h3>
+        <button class="close-modal" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="move-folder-list" id="moveFolderList"></div>
+</div>
+
 <div id="toast" role="alert" aria-live="polite">Уведомление</div>
 
 <script>
@@ -563,14 +696,25 @@
     const STORAGE_KEYS = {
         authToken: 'wb_auth_token_v1',
         authUser: 'wb_auth_user_v1',
+        authIsAdmin: 'wb_auth_admin_v1',
         favorites: 'wb_wh_favorites_v6',
         favLinks: 'wb_fav_links_v1',
         theme: 'wb_theme_v1',
         viewMode: 'wb_view_mode_v1',
-        cache: 'wb_wh_cache_sec_v2',
-        linksCache: 'wb_links_cache_sec_v2',
+        cache: 'wb_wh_cache_sec_v3',
+        linksCache: 'wb_links_cache_sec_v3',
+        folderStylesCache: 'wb_folder_styles_v1',
         mapUrlCache: 'wb_map_url_sec_v1'
     };
+
+    const FOLDER_COLORS = [
+        '#cb11ab', '#8b5cf6', '#3b82f6', '#06b6d4',
+        '#10b981', '#f59e0b', '#f97316', '#ef4444'
+    ];
+    const FOLDER_ICONS = [
+        '📁', '📊', '📦', '🚚', '📈', '📋',
+        '⚙️', '🔥', '💼', '🛡️', '🗺️', '🏭'
+    ];
 
     const HAS_STORAGE = (function() {
         try {
@@ -583,17 +727,29 @@
 
     let warehousesData = [];
     let linksData = [];
+    let folderStyles = {};
     let serverMapEmbedUrl = '';
+    let isAdminUser = false;
     let favorites = [];
     let favoriteLinks = [];
-    let currentTab = 'Все склады';
+
+    let currentTab = '📦 Склады КБТ/СГТ';
+    let currentStatusFilter = 'all'; // 'all' | 'green' | 'yellow' | 'red'
     let currentLinkFolder = '';
     let currentChip = 'all';
     let currentSort = 'default';
     let viewMode = 'grid';
+
     let currentMapSubMode = 'dynamic';
-    let currentMapTypeFilter = 'all'; // 'all' | 'regular' | 'mega'
+    let currentMapGroup = 'kbt'; // 'all' | 'kbt' | 'mega'
+    let currentMapStatus = 'all'; // 'all' | 'green' | 'yellow' | 'red'
     let yandexMapInstance = null;
+
+    let draggingLinkTitle = '';
+    let editingFolderOldName = '';
+    let selectedFolderColor = FOLDER_COLORS[0];
+    let selectedFolderIcon = FOLDER_ICONS[0];
+
     let searchTimeout = null;
     let toastTimer = null;
     let rawTextToCopy = '';
@@ -620,6 +776,31 @@
         }
     }
 
+    function parseCoords(raw) {
+        if (!raw) return null;
+        const s = String(raw).trim();
+        let parts = [];
+        if (s.includes(';')) {
+            parts = s.split(';').map(p => parseFloat(p.trim().replace(',', '.')));
+        } else if (s.includes(',')) {
+            const commaParts = s.split(',').map(p => p.trim());
+            if (commaParts.length === 2) {
+                parts = commaParts.map(p => parseFloat(p));
+            } else if (commaParts.length === 4) {
+                parts = [
+                    parseFloat(commaParts[0] + '.' + commaParts[1]),
+                    parseFloat(commaParts[2] + '.' + commaParts[3])
+                ];
+            }
+        } else {
+            parts = s.split(/\s+/).map(p => parseFloat(p.replace(',', '.')));
+        }
+        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1]) && Math.abs(parts[0]) <= 90 && Math.abs(parts[1]) <= 180) {
+            return parts;
+        }
+        return null;
+    }
+
     async function requestServer(action, payload = {}) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 15000);
@@ -634,10 +815,7 @@
                 redirect: 'follow'
             });
 
-            if (!resp.ok) {
-                throw new Error(`HTTP ${resp.status}`);
-            }
-
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
             return await resp.json();
         } finally {
             clearTimeout(timer);
@@ -649,10 +827,15 @@
         if (!Array.isArray(favorites)) favorites = [];
         favoriteLinks = safeGetJSON(STORAGE_KEYS.favLinks, []);
         if (!Array.isArray(favoriteLinks)) favoriteLinks = [];
+        folderStyles = safeGetJSON(STORAGE_KEYS.folderStylesCache, {});
+        if (!folderStyles || typeof folderStyles !== 'object') folderStyles = {};
+        isAdminUser = safeGetString(STORAGE_KEYS.authIsAdmin, '') === '1';
         viewMode = safeGetString(STORAGE_KEYS.viewMode, 'grid');
         serverMapEmbedUrl = safeGetString(STORAGE_KEYS.mapUrlCache, '');
+
         updateViewToggleIcon();
         initTheme();
+        initFolderPickers();
         bindStaticEvents();
 
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -698,6 +881,41 @@
         initApp();
     }
 
+    function initFolderPickers() {
+        const colorWrap = document.getElementById('folderColorPalette');
+        const iconWrap = document.getElementById('folderIconPalette');
+        if (colorWrap) {
+            colorWrap.textContent = '';
+            FOLDER_COLORS.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'color-swatch';
+                btn.style.backgroundColor = c;
+                btn.dataset.color = c;
+                btn.onclick = () => {
+                    selectedFolderColor = c;
+                    colorWrap.querySelectorAll('.color-swatch').forEach(el => el.classList.toggle('active', el.dataset.color === c));
+                };
+                colorWrap.appendChild(btn);
+            });
+        }
+        if (iconWrap) {
+            iconWrap.textContent = '';
+            FOLDER_ICONS.forEach(ic => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'icon-swatch';
+                btn.textContent = ic;
+                btn.dataset.icon = ic;
+                btn.onclick = () => {
+                    selectedFolderIcon = ic;
+                    iconWrap.querySelectorAll('.icon-swatch').forEach(el => el.classList.toggle('active', el.dataset.icon === ic));
+                };
+                iconWrap.appendChild(btn);
+            });
+        }
+    }
+
     function showLoginScreen(errorText = '') {
         document.getElementById('appContainer').style.display = 'none';
         const overlay = document.getElementById('authOverlay');
@@ -735,20 +953,15 @@
     function wipeAllAccessAndCache(reasonMsg) {
         try {
             if (HAS_STORAGE) {
-                localStorage.removeItem(STORAGE_KEYS.authToken);
-                localStorage.removeItem(STORAGE_KEYS.authUser);
-                localStorage.removeItem(STORAGE_KEYS.cache);
-                localStorage.removeItem(STORAGE_KEYS.linksCache);
-                localStorage.removeItem(STORAGE_KEYS.mapUrlCache);
+                Object.values(STORAGE_KEYS).forEach(k => {
+                    if (k !== STORAGE_KEYS.theme && k !== STORAGE_KEYS.viewMode) localStorage.removeItem(k);
+                });
             }
         } catch (e) {}
-        delete memoryStore[STORAGE_KEYS.authToken];
-        delete memoryStore[STORAGE_KEYS.authUser];
-        delete memoryStore[STORAGE_KEYS.cache];
-        delete memoryStore[STORAGE_KEYS.linksCache];
-        delete memoryStore[STORAGE_KEYS.mapUrlCache];
         warehousesData = [];
         linksData = [];
+        folderStyles = {};
+        isAdminUser = false;
         serverMapEmbedUrl = '';
         updateUserBadge('');
         showLoginScreen(reasonMsg || 'Доступ закрыт администратором. Кэш очищен.');
@@ -772,10 +985,11 @@
 
         try {
             const data = await requestServer('auth', { token: pin });
-
             if (data && data.ok) {
                 safeSetString(STORAGE_KEYS.authToken, data.sessionToken || pin);
                 safeSetString(STORAGE_KEYS.authUser, data.user || 'Сотрудник');
+                isAdminUser = Boolean(data.isAdmin);
+                safeSetString(STORAGE_KEYS.authIsAdmin, isAdminUser ? '1' : '0');
                 updateUserBadge(data.user || 'Сотрудник');
                 if (input) input.value = '';
                 showAppScreen();
@@ -797,10 +1011,12 @@
     async function loadProtectedData(token, isManual = false) {
         const cachedWh = safeGetJSON(STORAGE_KEYS.cache, null);
         const cachedLinks = safeGetJSON(STORAGE_KEYS.linksCache, null);
+        const cachedStyles = safeGetJSON(STORAGE_KEYS.folderStylesCache, {});
 
         if (cachedWh && cachedWh.length > 0 && !isManual) {
             warehousesData = cachedWh;
             linksData = cachedLinks || [];
+            folderStyles = cachedStyles || {};
             renderTabs();
             const searchInput = document.getElementById('searchInput');
             renderCards(searchInput ? searchInput.value.trim() : '');
@@ -810,7 +1026,6 @@
 
         try {
             const data = await requestServer('getData', { token: token });
-
             if (!data || !data.ok) {
                 if (data && data.revoked) {
                     wipeAllAccessAndCache(data.error || 'Ваш доступ был отозван администратором.');
@@ -820,18 +1035,20 @@
             }
 
             document.getElementById('offlineBadge').classList.remove('visible');
-            if (data.sessionToken) {
-                safeSetString(STORAGE_KEYS.authToken, data.sessionToken);
-            }
+            if (data.sessionToken) safeSetString(STORAGE_KEYS.authToken, data.sessionToken);
             if (data.user) {
                 safeSetString(STORAGE_KEYS.authUser, data.user);
                 updateUserBadge(data.user);
             }
+            isAdminUser = Boolean(data.isAdmin);
+            safeSetString(STORAGE_KEYS.authIsAdmin, isAdminUser ? '1' : '0');
+
             applyServerPayload(data, isManual);
         } catch (err) {
             if (cachedWh && cachedWh.length > 0) {
                 warehousesData = cachedWh;
                 linksData = cachedLinks || [];
+                folderStyles = cachedStyles || {};
                 document.getElementById('offlineBadge').classList.add('visible');
                 renderTabs();
                 const searchInput = document.getElementById('searchInput');
@@ -851,6 +1068,10 @@
             serverMapEmbedUrl = data.mapEmbedUrl;
             safeSetString(STORAGE_KEYS.mapUrlCache, serverMapEmbedUrl);
         }
+        if (data.folderStyles && typeof data.folderStyles === 'object') {
+            folderStyles = data.folderStyles;
+            safeSetJSON(STORAGE_KEYS.folderStylesCache, folderStyles);
+        }
 
         const regularList = data.warehouses ? parseSheetTableStrict(data.warehouses, false) : [];
         const megaList = data.megaWarehouses ? parseSheetTableStrict(data.megaWarehouses, true) : [];
@@ -868,10 +1089,6 @@
         favoriteLinks = favoriteLinks.filter(t => linksData.some(l => l.title === t));
         safeSetJSON(STORAGE_KEYS.favLinks, favoriteLinks);
 
-        if (currentLinkFolder && !linksData.some(l => l.folder === currentLinkFolder)) {
-            currentLinkFolder = '';
-        }
-
         renderTabs();
         const searchInput = document.getElementById('searchInput');
         renderCards(searchInput ? searchInput.value.trim() : '');
@@ -882,9 +1099,7 @@
         if (!tzStr) return '';
         let offsetFromMsk = 0;
         const match = String(tzStr).match(/([+-]?\s*\d+)/);
-        if (match) {
-            offsetFromMsk = parseInt(match[1].replace(/\s+/g, ''), 10) || 0;
-        }
+        if (match) offsetFromMsk = parseInt(match[1].replace(/\s+/g, ''), 10) || 0;
         const now = new Date();
         const targetMs = now.getTime() + ((3 + offsetFromMsk) * 3600000);
         const targetDate = new Date(targetMs);
@@ -911,13 +1126,12 @@
         const copyBtn = document.getElementById('btnCopyMain');
         const contentArea = document.getElementById('contentArea');
         const tabsContainer = document.getElementById('tabsContainer');
+        const statusSubBar = document.getElementById('statusSubBar');
+        const btnSaveFolder = document.getElementById('btnSaveFolder');
+        const btnDeleteFolder = document.getElementById('btnDeleteFolder');
 
         if (loginBtn) loginBtn.addEventListener('click', handleManualLogin);
-        if (pinInput) {
-            pinInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') handleManualLogin();
-            });
-        }
+        if (pinInput) pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleManualLogin(); });
 
         if (logoutBtn) {
             logoutBtn.addEventListener('click', () => {
@@ -935,11 +1149,9 @@
                     deferredInstallPrompt = null;
                 } else {
                     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-                    if (isIOS) {
-                        alert('📲 Установка на iPhone:\n\n1. Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх внизу Safari).\n2. Выберите пункт «На экран „Домой“».\n\nИконка Навигатора появится на рабочем столе и будет открываться на весь экран!');
-                    } else {
-                        alert('📲 Установка приложения:\n\nНажмите на значок установки в правой части адресной строки браузера (или меню ⋮ ➔ «Установить приложение»).');
-                    }
+                    alert(isIOS
+                        ? '📲 Установка на iPhone:\n\n1. Нажмите «Поделиться» внизу Safari.\n2. Выберите «На экран „Домой“».'
+                        : '📲 Установка приложения:\n\nНажмите значок установки в адресной строке браузера (или меню ⋮ ➔ «Установить приложение»).');
                 }
             });
         }
@@ -979,7 +1191,6 @@
         }
 
         if (clearBtn) clearBtn.addEventListener('click', () => clearSearch(true));
-
         if (sortSelect) {
             sortSelect.addEventListener('change', (e) => {
                 currentSort = e.target.value;
@@ -1003,13 +1214,26 @@
             });
         }
 
+        if (btnSaveFolder) btnSaveFolder.addEventListener('click', saveFolderFromModal);
+        if (btnDeleteFolder) btnDeleteFolder.addEventListener('click', deleteFolderFromModal);
+
         if (tabsContainer) {
             tabsContainer.addEventListener('click', (event) => {
                 const btn = event.target.closest('[data-tab]');
                 if (!btn) return;
                 currentTab = btn.dataset.tab;
+                currentStatusFilter = 'all';
                 if (currentTab !== 'Полезные таблицы') currentLinkFolder = '';
                 renderTabs();
+                renderCards(searchInput ? searchInput.value.trim() : '');
+            });
+        }
+
+        if (statusSubBar) {
+            statusSubBar.addEventListener('click', (event) => {
+                const pill = event.target.closest('[data-status-filter]');
+                if (!pill) return;
+                currentStatusFilter = pill.getAttribute('data-status-filter');
                 renderCards(searchInput ? searchInput.value.trim() : '');
             });
         }
@@ -1029,6 +1253,21 @@
                     event.stopPropagation();
                     const cVal = coordsBtn.getAttribute('data-coords');
                     if (cVal) copyToClipboard(cVal, `Координаты скопированы: ${cVal}`);
+                    return;
+                }
+
+                const folderEditBtn = event.target.closest('.folder-edit-btn');
+                if (folderEditBtn) {
+                    event.stopPropagation();
+                    openFolderModal(folderEditBtn.getAttribute('data-edit-folder'));
+                    return;
+                }
+
+                const linkMoveBtn = event.target.closest('.link-move-btn');
+                if (linkMoveBtn) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    openMoveLinkModal(linkMoveBtn.getAttribute('data-move-link'));
                     return;
                 }
 
@@ -1057,6 +1296,7 @@
                 const crossTabBtn = event.target.closest('[data-switch-tab]');
                 if (crossTabBtn) {
                     currentTab = crossTabBtn.getAttribute('data-switch-tab');
+                    currentStatusFilter = 'all';
                     renderTabs();
                     renderCards(searchInput ? searchInput.value.trim() : '');
                     return;
@@ -1072,25 +1312,9 @@
 
         document.addEventListener('click', (event) => {
             if (event.target.closest('.close-modal') || event.target.id === 'modalOverlay') {
-                closeModal();
+                closeAllModals();
             }
         });
-
-        const modal = document.getElementById('infoModal');
-        let touchStartY = 0;
-        if (modal) {
-            modal.addEventListener('touchstart', (e) => {
-                if (modal.scrollTop <= 0) touchStartY = e.touches[0].clientY;
-                else touchStartY = 0;
-            }, { passive: true });
-
-            modal.addEventListener('touchend', (e) => {
-                if (!touchStartY) return;
-                const diff = e.changedTouches[0].clientY - touchStartY;
-                if (diff > 75 && modal.scrollTop <= 0) closeModal();
-                touchStartY = 0;
-            }, { passive: true });
-        }
 
         document.addEventListener('keydown', (event) => {
             if (document.getElementById('authOverlay').style.display === 'flex') return;
@@ -1102,24 +1326,21 @@
                 if (searchEl) { searchEl.focus(); searchEl.select(); }
                 return;
             }
-
             if (event.key === '/' && !isInputFocused) {
                 event.preventDefault();
                 if (searchEl) searchEl.focus();
                 return;
             }
-
-            if (!isInputFocused && ['1', '2', '3', '4', '5', '6', '7', '8'].includes(event.key)) {
+            if (!isInputFocused && ['1', '2', '3', '4', '5'].includes(event.key)) {
                 const tabBtns = document.querySelectorAll('#tabsContainer .tab-button');
                 const idx = parseInt(event.key, 10) - 1;
                 if (tabBtns[idx]) tabBtns[idx].click();
                 return;
             }
-
             if (event.key === 'Escape') {
                 const overlay = document.getElementById('modalOverlay');
                 if (overlay && overlay.classList.contains('active')) {
-                    closeModal();
+                    closeAllModals();
                 } else if (currentTab === 'Полезные таблицы' && currentLinkFolder) {
                     currentLinkFolder = '';
                     renderCards(searchEl ? searchEl.value.trim() : '');
@@ -1150,10 +1371,7 @@
 
     function safeSetJSON(key, value) {
         try {
-            if (HAS_STORAGE) {
-                localStorage.setItem(key, JSON.stringify(value));
-                return;
-            }
+            if (HAS_STORAGE) { localStorage.setItem(key, JSON.stringify(value)); return; }
         } catch (e) {}
         memoryStore[key] = value;
     }
@@ -1167,19 +1385,14 @@
 
     function safeSetString(key, value) {
         try {
-            if (HAS_STORAGE) {
-                localStorage.setItem(key, value);
-                return;
-            }
+            if (HAS_STORAGE) { localStorage.setItem(key, value); return; }
         } catch (e) {}
         memoryStore[key] = value;
     }
 
     function initTheme() {
         const saved = safeGetString(STORAGE_KEYS.theme, '');
-        if (saved === 'light' || saved === 'dark') {
-            document.documentElement.setAttribute('data-theme', saved);
-        }
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
         updateThemeIcon();
     }
 
@@ -1193,8 +1406,7 @@
 
     function updateThemeIcon() {
         const btn = document.getElementById('themeIcon');
-        if (!btn) return;
-        btn.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '🌙' : '☀️';
+        if (btn) btn.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '🌙' : '☀️';
     }
 
     function hashString(str) {
@@ -1216,9 +1428,7 @@
     }
 
     function getCellValue(row, colIndex) {
-        if (!row || !row.c || colIndex < 0 || colIndex >= row.c.length || !row.c[colIndex] || row.c[colIndex].v == null) {
-            return '';
-        }
+        if (!row || !row.c || colIndex < 0 || colIndex >= row.c.length || !row.c[colIndex] || row.c[colIndex].v == null) return '';
         return String(row.c[colIndex].v);
     }
 
@@ -1281,10 +1491,8 @@
 
             const fbs = getCellValue(row, 12).toLowerCase().includes('да');
             const fbsGates = normalizeMaybeEmpty(getCellValue(row, 13));
-
             const fbo = getCellValue(row, 14).toLowerCase().includes('да');
             const fboGates = normalizeMaybeEmpty(getCellValue(row, 15));
-
             const brak = getCellValue(row, 16).toLowerCase().includes('да');
 
             const type = normalizeMaybeEmpty(getCellValue(row, 17));
@@ -1311,6 +1519,7 @@
 
             const address = normalizeMaybeEmpty(getCellValue(row, 23));
             const coords = normalizeMaybeEmpty(getCellValue(row, 24)).replace(/\.$/, '').trim();
+            const parsedCoords = parseCoords(coords);
 
             const statusLower = statusRaw.toLowerCase();
             let statusColor = 'red';
@@ -1329,14 +1538,15 @@
 
             const whId = makeStableWarehouseId(title, ids, address, isMega);
             const searchIndex = [
-                title, isMega ? 'мега mega' : '', ids.join(' '), address, coords, area, sgtArea, gates,
+                title, isMega ? 'мега mega' : 'кбт сгт', ids.join(' '), address, coords, area, sgtArea, gates,
                 sharedArea, timeZone, type, ownership, statusText, routerStatus, comment
             ].join(' ').toLowerCase();
 
             parsed.push({
                 id: whId, isMega, title, ids, whTypeCode, routerStatus, statusText, statusColor,
                 comment, sharedArea, timeZone, fbs, fbsGates, fbo, fboGates, brak,
-                type, ownership, area, areaNum, floorArea, sgtArea, sgtNum, gates, gatesNum, address, coords, searchIndex
+                type, ownership, area, areaNum, floorArea, sgtArea, sgtNum, gates, gatesNum,
+                address, coords, parsedCoords, searchIndex
             });
         }
         return parsed;
@@ -1364,12 +1574,7 @@
 
             if (validUrl || isLocked) {
                 parsed.push({
-                    title,
-                    desc,
-                    url: isLocked ? '' : validUrl,
-                    icon,
-                    folder,
-                    locked: isLocked,
+                    title, desc, url: isLocked ? '' : validUrl, icon, folder, locked: isLocked,
                     searchIndex: (title + ' ' + desc + ' ' + folder).toLowerCase()
                 });
             }
@@ -1379,8 +1584,7 @@
 
     function renderLoadingState() {
         const container = document.getElementById('contentArea');
-        if (!container) return;
-        container.innerHTML = `<div class="empty-state"><span style="font-size:42px;display:inline-block;animation:spin 1.5s linear infinite;margin-bottom:10px;">⏳</span><h3>Синхронизация защищенной базы...</h3></div>`;
+        if (container) container.innerHTML = `<div class="empty-state"><span style="font-size:42px;display:inline-block;animation:spin 1.5s linear infinite;margin-bottom:10px;">⏳</span><h3>Синхронизация защищенной базы...</h3></div>`;
     }
 
     function clearSearch(doRender = true) {
@@ -1404,7 +1608,6 @@
             btn.className = 'tab-button' + (isActive ? ' active' : '');
             btn.dataset.tab = name;
             btn.setAttribute('role', 'tab');
-            
             btn.appendChild(document.createTextNode(name + ' '));
             if (count !== null) {
                 const span = document.createElement('span');
@@ -1415,22 +1618,39 @@
             return btn;
         };
 
+        const kbtCount = warehousesData.filter(w => !w.isMega).length;
         const megaCount = warehousesData.filter(w => w.isMega).length;
-        const activeCount = warehousesData.filter(w => w.statusColor === 'green').length;
-        const pendingCount = warehousesData.filter(w => w.statusColor === 'yellow').length;
-        const closedCount = warehousesData.filter(w => w.statusColor === 'red').length;
-        const mapCount = warehousesData.filter(w => w.coords && w.coords.includes(',')).length;
+        const mapCount = warehousesData.filter(w => Boolean(w.parsedCoords || parseCoords(w.coords))).length;
 
-        container.appendChild(createTab('Все склады', warehousesData.length, currentTab === 'Все склады'));
+        container.appendChild(createTab('📦 Склады КБТ/СГТ', kbtCount, currentTab === '📦 Склады КБТ/СГТ'));
         container.appendChild(createTab('Ⓜ️ Склады Мега', megaCount, currentTab === 'Ⓜ️ Склады Мега'));
-        container.appendChild(createTab('🟢 Активные', activeCount, currentTab === '🟢 Активные'));
-        if (pendingCount > 0 || currentTab === '🟡 Ожидаются') {
-            container.appendChild(createTab('🟡 Ожидаются', pendingCount, currentTab === '🟡 Ожидаются'));
-        }
-        container.appendChild(createTab('🔴 Закрытые', closedCount, currentTab === '🔴 Закрытые'));
         container.appendChild(createTab('⭐ Избранное', favorites.length, currentTab === '⭐ Избранное'));
         container.appendChild(createTab('🗺️ Карта сети', mapCount, currentTab === '🗺️ Карта сети'));
         container.appendChild(createTab('Полезные таблицы', linksData.length, currentTab === 'Полезные таблицы'));
+    }
+
+    function renderStatusSubBar(groupBaseList) {
+        const bar = document.getElementById('statusSubBar');
+        if (!bar) return;
+
+        if (currentTab !== '📦 Склады КБТ/СГТ' && currentTab !== 'Ⓜ️ Склады Мега') {
+            bar.classList.remove('visible');
+            bar.textContent = '';
+            return;
+        }
+
+        const total = groupBaseList.length;
+        const active = groupBaseList.filter(w => w.statusColor === 'green').length;
+        const pending = groupBaseList.filter(w => w.statusColor === 'yellow').length;
+        const closed = groupBaseList.filter(w => w.statusColor === 'red').length;
+
+        bar.classList.add('visible');
+        bar.innerHTML = `
+            <button type="button" class="sub-pill ${currentStatusFilter === 'all' ? 'active' : ''}" data-status-filter="all">Все склады <span class="pill-cnt">${total}</span></button>
+            <button type="button" class="sub-pill ${currentStatusFilter === 'green' ? 'active' : ''}" data-status-filter="green">🟢 Активные <span class="pill-cnt">${active}</span></button>
+            <button type="button" class="sub-pill ${currentStatusFilter === 'yellow' ? 'active' : ''}" data-status-filter="yellow">🟡 Ожидаются <span class="pill-cnt">${pending}</span></button>
+            <button type="button" class="sub-pill ${currentStatusFilter === 'red' ? 'active' : ''}" data-status-filter="red">🔴 Закрытые <span class="pill-cnt">${closed}</span></button>
+        `;
     }
 
     function createHighlightedFragment(text, query) {
@@ -1444,32 +1664,20 @@
         const regex = new RegExp(escapedQuery, 'ig');
         let lastIndex = 0, match;
         while ((match = regex.exec(safeText)) !== null) {
-            if (match.index > lastIndex) {
-                fragment.appendChild(document.createTextNode(safeText.substring(lastIndex, match.index)));
-            }
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(safeText.substring(lastIndex, match.index)));
             const mark = document.createElement('mark');
             mark.className = 'highlight';
             mark.textContent = match[0];
             fragment.appendChild(mark);
             lastIndex = regex.lastIndex;
         }
-        if (lastIndex < safeText.length) {
-            fragment.appendChild(document.createTextNode(safeText.substring(lastIndex)));
-        }
+        if (lastIndex < safeText.length) fragment.appendChild(document.createTextNode(safeText.substring(lastIndex)));
         return fragment;
     }
 
-    function filterAndSortWarehouses(query, overrideTab = null) {
-        const targetTab = overrideTab || currentTab;
+    function applyChipsAndSearch(list, query) {
         const searchTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
-
-        let list = warehousesData.filter(wh => {
-            if (targetTab === 'Ⓜ️ Склады Мега' && !wh.isMega) return false;
-            if (targetTab === '⭐ Избранное' && !favorites.includes(wh.id)) return false;
-            if (targetTab === '🟢 Активные' && wh.statusColor !== 'green') return false;
-            if (targetTab === '🟡 Ожидаются' && wh.statusColor !== 'yellow') return false;
-            if (targetTab === '🔴 Закрытые' && wh.statusColor !== 'red') return false;
-
+        return list.filter(wh => {
             if (currentChip === 'only_sgt' && wh.type !== 'СГТ') return false;
             if (currentChip === 'sk_sgt' && wh.type !== 'СК + СГТ') return false;
             if (currentChip === 'sc_sgt' && wh.type !== 'СЦ + СГТ') return false;
@@ -1477,17 +1685,18 @@
             if (currentChip === 'fbs' && !wh.fbs) return false;
             if (currentChip === 'brak' && !wh.brak) return false;
             if (currentChip === 'own' && !wh.ownership.toLowerCase().includes('собств')) return false;
-
             if (searchTerms.length > 0) return searchTerms.every(term => wh.searchIndex.includes(term));
             return true;
         });
+    }
 
-        if (currentSort === 'area_desc') list.sort((a, b) => b.areaNum - a.areaNum);
-        else if (currentSort === 'sgt_desc') list.sort((a, b) => b.sgtNum - a.sgtNum);
-        else if (currentSort === 'gates_desc') list.sort((a, b) => b.gatesNum - a.gatesNum);
-        else if (currentSort === 'name_asc') list.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-
-        return list;
+    function sortWarehouses(list) {
+        const copy = [...list];
+        if (currentSort === 'area_desc') copy.sort((a, b) => b.areaNum - a.areaNum);
+        else if (currentSort === 'sgt_desc') copy.sort((a, b) => b.sgtNum - a.sgtNum);
+        else if (currentSort === 'gates_desc') copy.sort((a, b) => b.gatesNum - a.gatesNum);
+        else if (currentSort === 'name_asc') copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+        return copy;
     }
 
     function renderKpiBar(filtered) {
@@ -1516,80 +1725,94 @@
         const defaultUm = 'constructor%3Abaac090cd030b1c4fa84e4805051aec0e78ac981d19f7a237f599af6563c0754';
         let rawUrl = serverMapEmbedUrl;
         if (!rawUrl) {
-            const mapRow = linksData.find(l => 
-                l.url && (
-                    l.title.toLowerCase().includes('карта') || 
-                    l.url.includes('um=constructor') || 
-                    l.url.includes('map-widget')
-                )
+            const mapRow = linksData.find(l =>
+                l.url && (l.title.toLowerCase().includes('карта') || l.url.includes('um=constructor') || l.url.includes('map-widget'))
             );
             rawUrl = mapRow ? mapRow.url : '';
         }
-        if (!rawUrl) {
-            return `https://yandex.ru/map-widget/v1/?um=${defaultUm}&source=constructor`;
-        }
+        if (!rawUrl) return `https://yandex.ru/map-widget/v1/?um=${defaultUm}&source=constructor`;
         rawUrl = rawUrl.trim();
         if (rawUrl.includes('map-widget/v1')) return rawUrl;
-
         const match = rawUrl.match(/um=([^&]+)/);
         if (match && match[1]) {
-            const cleanUm = decodeURIComponent(match[1]);
-            return `https://yandex.ru/map-widget/v1/?um=${encodeURIComponent(cleanUm)}&source=constructor`;
+            return `https://yandex.ru/map-widget/v1/?um=${encodeURIComponent(decodeURIComponent(match[1]))}&source=constructor`;
         }
         return rawUrl;
     }
 
-    function renderMapView(filtered) {
+    function renderMapView(baseFilteredAll) {
         const container = document.getElementById('contentArea');
         container.className = '';
 
-        const withCoords = filtered.filter(wh => wh.coords && wh.coords.includes(','));
-        const megaMapCount = withCoords.filter(wh => wh.isMega).length;
-        const regMapCount = withCoords.length - megaMapCount;
+        const kbtAll = baseFilteredAll.filter(w => !w.isMega);
+        const megaAll = baseFilteredAll.filter(w => w.isMega);
 
-        const mapFiltered = withCoords.filter(wh => {
-            if (currentMapTypeFilter === 'mega') return wh.isMega;
-            if (currentMapTypeFilter === 'regular') return !wh.isMega;
-            return true;
+        let groupList = baseFilteredAll;
+        if (currentMapGroup === 'kbt') groupList = kbtAll;
+        else if (currentMapGroup === 'mega') groupList = megaAll;
+
+        const stActive = groupList.filter(w => w.statusColor === 'green').length;
+        const stPending = groupList.filter(w => w.statusColor === 'yellow').length;
+        const stClosed = groupList.filter(w => w.statusColor === 'red').length;
+
+        const statusFiltered = groupList.filter(w => {
+            if (currentMapStatus === 'all') return true;
+            return w.statusColor === currentMapStatus;
         });
 
+        renderKpiBar(statusFiltered);
+
+        const withCoords = statusFiltered.filter(w => Boolean(w.parsedCoords || parseCoords(w.coords)));
+        const missingCoordsCount = statusFiltered.length - withCoords.length;
+
         container.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; margin-bottom:10px;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <button type="button" class="chip ${currentMapSubMode === 'dynamic' ? 'active' : ''}" id="btnMapDynamic">
-                        🟢 Живые статусы (${withCoords.length})
-                    </button>
-                    <button type="button" class="chip ${currentMapSubMode === 'constructor' ? 'active' : ''}" id="btnMapConstructor">
-                        📐 Схема из Конструктора
-                    </button>
-                    ${currentMapSubMode === 'dynamic' ? `
-                        <span style="opacity:0.3;">|</span>
-                        <button type="button" class="chip ${currentMapTypeFilter === 'all' ? 'active' : ''}" data-map-filter="all">Все (${withCoords.length})</button>
-                        <button type="button" class="chip ${currentMapTypeFilter === 'regular' ? 'active' : ''}" data-map-filter="regular">● Обычные (${regMapCount})</button>
-                        <button type="button" class="chip ${currentMapTypeFilter === 'mega' ? 'active' : ''}" data-map-filter="mega">Ⓜ️ Мега (${megaMapCount})</button>
-                    ` : ''}
+            <div class="map-controls-wrap">
+                <div class="map-controls-row">
+                    <div class="map-chips-group">
+                        <button type="button" class="chip ${currentMapSubMode === 'dynamic' ? 'active' : ''}" id="btnMapDynamic">🟢 Живые статусы</button>
+                        <button type="button" class="chip ${currentMapSubMode === 'constructor' ? 'active' : ''}" id="btnMapConstructor">📐 Схема из Конструктора</button>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-muted);">
+                        ${currentMapSubMode === 'dynamic'
+                            ? `На карте: <b>${withCoords.length}</b> из ${statusFiltered.length}${missingCoordsCount > 0 ? ` <span style="color:#f59e0b;">(без координат: ${missingCoordsCount})</span>` : ''} • Буква «М» — Мега`
+                            : 'Ссылка из листа «Таблицы» (строка «Карта сети»)'}
+                    </div>
                 </div>
-                <div style="font-size:12px; color:var(--text-muted);">
-                    ${currentMapSubMode === 'dynamic' 
-                        ? 'Буква «М» — склады Мега • Точки — основной справочник' 
-                        : 'Ссылка берется из вкладки «Таблицы» (строка «Карта сети»)'}
+                ${currentMapSubMode === 'dynamic' ? `
+                <div class="map-controls-row">
+                    <div class="map-chips-group">
+                        <button type="button" class="sub-pill ${currentMapGroup === 'kbt' ? 'active' : ''}" data-map-group="kbt">📦 Склады КБТ/СГТ <span class="pill-cnt">${kbtAll.length}</span></button>
+                        <button type="button" class="sub-pill ${currentMapGroup === 'mega' ? 'active' : ''}" data-map-group="mega">Ⓜ️ Склады Мега <span class="pill-cnt">${megaAll.length}</span></button>
+                        <button type="button" class="sub-pill ${currentMapGroup === 'all' ? 'active' : ''}" data-map-group="all">🌐 Все вместе <span class="pill-cnt">${baseFilteredAll.length}</span></button>
+                    </div>
                 </div>
+                <div class="map-controls-row">
+                    <div class="map-chips-group">
+                        <button type="button" class="chip ${currentMapStatus === 'all' ? 'active' : ''}" data-map-status="all">Все склады (${groupList.length})</button>
+                        <button type="button" class="chip ${currentMapStatus === 'green' ? 'active' : ''}" data-map-status="green">🟢 Активные (${stActive})</button>
+                        <button type="button" class="chip ${currentMapStatus === 'yellow' ? 'active' : ''}" data-map-status="yellow">🟡 Ожидаются (${stPending})</button>
+                        <button type="button" class="chip ${currentMapStatus === 'red' ? 'active' : ''}" data-map-status="red">🔴 Закрытые (${stClosed})</button>
+                    </div>
+                </div>
+                ` : ''}
             </div>
-            <div id="mapContainer" style="width:100%; height:68vh; min-height:430px; border-radius:16px; border:1px solid var(--border-color); overflow:hidden; position:relative; background:var(--card-bg);"></div>
+            <div id="mapContainer" style="width:100%; height:64vh; min-height:420px; border-radius:16px; border:1px solid var(--border-color); overflow:hidden; position:relative; background:var(--card-bg);"></div>
         `;
 
-        document.getElementById('btnMapDynamic').onclick = () => {
-            currentMapSubMode = 'dynamic';
-            renderMapView(filtered);
-        };
-        document.getElementById('btnMapConstructor').onclick = () => {
-            currentMapSubMode = 'constructor';
-            renderMapView(filtered);
-        };
-        container.querySelectorAll('[data-map-filter]').forEach(btn => {
+        document.getElementById('btnMapDynamic').onclick = () => { currentMapSubMode = 'dynamic'; renderMapView(baseFilteredAll); };
+        document.getElementById('btnMapConstructor').onclick = () => { currentMapSubMode = 'constructor'; renderMapView(baseFilteredAll); };
+
+        container.querySelectorAll('[data-map-group]').forEach(btn => {
             btn.onclick = () => {
-                currentMapTypeFilter = btn.getAttribute('data-map-filter');
-                renderMapView(filtered);
+                currentMapGroup = btn.getAttribute('data-map-group');
+                currentMapStatus = 'all';
+                renderMapView(baseFilteredAll);
+            };
+        });
+        container.querySelectorAll('[data-map-status]').forEach(btn => {
+            btn.onclick = () => {
+                currentMapStatus = btn.getAttribute('data-map-status');
+                renderMapView(baseFilteredAll);
             };
         });
 
@@ -1602,15 +1825,9 @@
             mapBox.textContent = '';
 
             if (!isAllowedYandex) {
-                const err = document.createElement('div');
-                err.className = 'empty-state';
-                const h3 = document.createElement('h3');
-                h3.textContent = 'Недопустимый URL карты';
-                err.appendChild(h3);
-                mapBox.appendChild(err);
+                mapBox.innerHTML = '<div class="empty-state"><h3>Недопустимый URL карты</h3></div>';
                 return;
             }
-
             const iframe = document.createElement('iframe');
             iframe.src = embedUrl;
             iframe.width = '100%';
@@ -1619,9 +1836,7 @@
             iframe.allowFullscreen = true;
             iframe.referrerPolicy = 'no-referrer';
             iframe.sandbox = 'allow-scripts allow-same-origin allow-popups';
-            iframe.style.position = 'absolute';
-            iframe.style.top = '0';
-            iframe.style.left = '0';
+            iframe.style.cssText = 'position:absolute;top:0;left:0;';
             mapBox.appendChild(iframe);
             return;
         }
@@ -1640,6 +1855,8 @@
                 controls: ['zoomControl', 'fullscreenControl', 'typeSelector']
             });
 
+            if (withCoords.length === 0) return;
+
             const clusterer = new ymaps.Clusterer({
                 preset: 'islands#invertedVioletClusterIcons',
                 groupByCoordinates: false,
@@ -1650,18 +1867,16 @@
 
             const placemarks = [];
 
-            mapFiltered.forEach(wh => {
-                const parts = wh.coords.split(',').map(s => parseFloat(s.trim()));
-                if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return;
+            withCoords.forEach(wh => {
+                const coordsArr = wh.parsedCoords || parseCoords(wh.coords);
+                if (!coordsArr) return;
 
                 let preset;
                 if (wh.isMega) {
-                    // Метка с буквой «М» внутри для складов Мега
                     preset = 'islands#redIcon';
                     if (wh.statusColor === 'green') preset = 'islands#greenIcon';
                     else if (wh.statusColor === 'yellow') preset = 'islands#yellowIcon';
                 } else {
-                    // Обычная точка для основного справочника
                     preset = 'islands#redDotIcon';
                     if (wh.statusColor === 'green') preset = 'islands#greenDotIcon';
                     else if (wh.statusColor === 'yellow') preset = 'islands#yellowDotIcon';
@@ -1688,18 +1903,19 @@
                     hintContent: `${wh.isMega ? '[МЕГА] ' : ''}${escapeHtml(wh.title)} (${escapeHtml(wh.statusText)})`
                 };
 
-                if (wh.isMega) {
-                    props.iconContent = 'М';
-                }
+                if (wh.isMega) props.iconContent = 'М';
 
-                placemarks.push(new ymaps.Placemark(parts, props, { preset }));
+                placemarks.push(new ymaps.Placemark(coordsArr, props, { preset }));
             });
 
             clusterer.add(placemarks);
             yandexMapInstance.geoObjects.add(clusterer);
 
-            if (placemarks.length > 0) {
-                yandexMapInstance.setBounds(clusterer.getBounds(), { checkZoomRange: true, zoomMargin: 35 });
+            if (placemarks.length === 1) {
+                yandexMapInstance.setCenter(placemarks[0].geometry.getCoordinates(), 11);
+            } else if (placemarks.length > 1) {
+                const bounds = clusterer.getBounds();
+                if (bounds) yandexMapInstance.setBounds(bounds, { checkZoomRange: true, zoomMargin: 40 });
             }
         });
     }
@@ -1724,7 +1940,6 @@
         table.appendChild(thead);
 
         const tbody = document.createElement('tbody');
-
         filtered.forEach(wh => {
             const tr = document.createElement('tr');
             tr.setAttribute('data-wh-id', wh.id);
@@ -1777,28 +1992,16 @@
             tdTime.textContent = formatLiveTime(wh.timeZone) || '—';
             tr.appendChild(tdTime);
 
-            const tdArea = document.createElement('td');
-            tdArea.style.fontWeight = '700';
-            tdArea.textContent = wh.area || '—';
-            tr.appendChild(tdArea);
-
-            const tdSgt = document.createElement('td');
-            tdSgt.style.fontWeight = '700';
-            tdSgt.textContent = wh.sgtArea || '—';
-            tr.appendChild(tdSgt);
-
-            const tdGates = document.createElement('td');
-            tdGates.style.fontWeight = '700';
-            tdGates.textContent = wh.gates || '—';
-            tr.appendChild(tdGates);
+            const tdArea = document.createElement('td'); tdArea.style.fontWeight = '700'; tdArea.textContent = wh.area || '—'; tr.appendChild(tdArea);
+            const tdSgt = document.createElement('td'); tdSgt.style.fontWeight = '700'; tdSgt.textContent = wh.sgtArea || '—'; tr.appendChild(tdSgt);
+            const tdGates = document.createElement('td'); tdGates.style.fontWeight = '700'; tdGates.textContent = wh.gates || '—'; tr.appendChild(tdGates);
 
             const tdFboFbs = document.createElement('td');
             tdFboFbs.style.fontSize = '12px';
-            const fboFbs = [
+            tdFboFbs.textContent = [
                 wh.fbo ? `ФБО${wh.fboGates ? ' (' + wh.fboGates + ')' : ''}` : '',
                 wh.fbs ? `ФБС${wh.fbsGates ? ' (' + wh.fbsGates + ')' : ''}` : ''
             ].filter(Boolean).join(' / ') || '—';
-            tdFboFbs.textContent = fboFbs;
             tr.appendChild(tdFboFbs);
 
             const tdNav = document.createElement('td');
@@ -1822,6 +2025,189 @@
         container.appendChild(wrapper);
     }
 
+    /* ================= ПОЛЕЗНЫЕ ТАБЛИЦЫ, ПАПКИ И DRAG & DROP ================= */
+
+    function getFolderMeta(folderName) {
+        const meta = folderStyles[folderName] || {};
+        return {
+            icon: meta.icon || '📁',
+            color: meta.color || '#cb11ab'
+        };
+    }
+
+    function getAllFolderNames() {
+        const set = new Set();
+        Object.keys(folderStyles || {}).forEach(k => { if (k.trim()) set.add(k.trim()); });
+        linksData.forEach(l => { if (l.folder) set.add(l.folder); });
+        return Array.from(set);
+    }
+
+    async function moveLinkToFolder(linkTitle, targetFolder) {
+        const item = linksData.find(l => l.title === linkTitle);
+        if (!item) return;
+        const prevFolder = item.folder || '';
+        if (prevFolder === targetFolder) return;
+
+        item.folder = targetFolder;
+        item.searchIndex = (item.title + ' ' + item.desc + ' ' + item.folder).toLowerCase();
+        safeSetJSON(STORAGE_KEYS.linksCache, linksData);
+
+        const searchInput = document.getElementById('searchInput');
+        renderCards(searchInput ? searchInput.value.trim() : '');
+        showToast(targetFolder ? `📁 Перенесено в «${targetFolder}»` : '📤 Вынесено в общий список');
+
+        const token = safeGetString(STORAGE_KEYS.authToken, '');
+        if (!token) return;
+
+        try {
+            const res = await requestServer('moveLinkToFolder', {
+                token,
+                title: item.title,
+                url: item.url,
+                folder: targetFolder
+            });
+            if (!res || !res.ok) throw new Error((res && res.error) || 'Ошибка сохранения');
+        } catch (err) {
+            item.folder = prevFolder;
+            safeSetJSON(STORAGE_KEYS.linksCache, linksData);
+            renderCards(searchInput ? searchInput.value.trim() : '');
+            showToast('⚠️ ' + (err.message || 'Не удалось сохранить в таблицу'));
+        }
+    }
+
+    function openFolderModal(existingName = '') {
+        editingFolderOldName = existingName;
+        const titleEl = document.getElementById('folderModalTitle');
+        const nameInput = document.getElementById('folderNameInput');
+        const delBtn = document.getElementById('btnDeleteFolder');
+
+        if (existingName) {
+            const meta = getFolderMeta(existingName);
+            titleEl.textContent = 'Настройка папки';
+            nameInput.value = existingName;
+            selectedFolderColor = meta.color;
+            selectedFolderIcon = meta.icon;
+            delBtn.style.display = 'block';
+        } else {
+            titleEl.textContent = 'Новая папка';
+            nameInput.value = '';
+            selectedFolderColor = FOLDER_COLORS[0];
+            selectedFolderIcon = FOLDER_ICONS[0];
+            delBtn.style.display = 'none';
+        }
+
+        document.querySelectorAll('#folderColorPalette .color-swatch').forEach(el => {
+            el.classList.toggle('active', el.dataset.color === selectedFolderColor);
+        });
+        document.querySelectorAll('#folderIconPalette .icon-swatch').forEach(el => {
+            el.classList.toggle('active', el.dataset.icon === selectedFolderIcon);
+        });
+
+        openSpecificModal('folderModal');
+        setTimeout(() => nameInput.focus(), 80);
+    }
+
+    async function saveFolderFromModal() {
+        const nameInput = document.getElementById('folderNameInput');
+        const newName = (nameInput.value || '').trim();
+        if (!newName) {
+            showToast('⚠️ Введите название папки');
+            return;
+        }
+
+        const token = safeGetString(STORAGE_KEYS.authToken, '');
+        const btn = document.getElementById('btnSaveFolder');
+        btn.disabled = true;
+        btn.textContent = 'Сохранение...';
+
+        try {
+            const res = await requestServer('saveFolderMeta', {
+                token,
+                folderName: newName,
+                oldName: editingFolderOldName,
+                icon: selectedFolderIcon,
+                color: selectedFolderColor
+            });
+            if (!res || !res.ok) throw new Error((res && res.error) || 'Ошибка сохранения');
+
+            folderStyles = res.folderStyles || folderStyles;
+            safeSetJSON(STORAGE_KEYS.folderStylesCache, folderStyles);
+
+            if (editingFolderOldName && editingFolderOldName !== newName) {
+                linksData.forEach(l => {
+                    if (l.folder === editingFolderOldName) l.folder = newName;
+                });
+                safeSetJSON(STORAGE_KEYS.linksCache, linksData);
+                if (currentLinkFolder === editingFolderOldName) currentLinkFolder = newName;
+            }
+
+            closeAllModals();
+            renderCards(document.getElementById('searchInput')?.value.trim() || '');
+            showToast(`✅ Папка «${newName}» сохранена`);
+        } catch (err) {
+            showToast('⚠️ ' + (err.message || 'Ошибка сохранения папки'));
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '💾 Сохранить папку';
+        }
+    }
+
+    async function deleteFolderFromModal() {
+        if (!editingFolderOldName) return;
+        if (!confirm(`Удалить папку «${editingFolderOldName}»?\nСами таблицы не удалятся, они просто перейдут в общий список.`)) return;
+
+        const token = safeGetString(STORAGE_KEYS.authToken, '');
+        try {
+            const res = await requestServer('saveFolderMeta', {
+                token,
+                oldName: editingFolderOldName,
+                deleteFolder: true
+            });
+            if (!res || !res.ok) throw new Error((res && res.error) || 'Ошибка удаления');
+
+            folderStyles = res.folderStyles || {};
+            safeSetJSON(STORAGE_KEYS.folderStylesCache, folderStyles);
+            linksData.forEach(l => { if (l.folder === editingFolderOldName) l.folder = ''; });
+            safeSetJSON(STORAGE_KEYS.linksCache, linksData);
+            if (currentLinkFolder === editingFolderOldName) currentLinkFolder = '';
+
+            closeAllModals();
+            renderCards(document.getElementById('searchInput')?.value.trim() || '');
+            showToast('🗑️ Папка удалена');
+        } catch (err) {
+            showToast('⚠️ ' + (err.message || 'Не удалось удалить папку'));
+        }
+    }
+
+    function openMoveLinkModal(linkTitle) {
+        const item = linksData.find(l => l.title === linkTitle);
+        if (!item) return;
+
+        document.getElementById('moveLinkModalTitle').textContent = `Куда перенести «${item.title}»?`;
+        const listEl = document.getElementById('moveFolderList');
+        listEl.textContent = '';
+
+        const rootOpt = document.createElement('button');
+        rootOpt.type = 'button';
+        rootOpt.className = 'move-folder-option';
+        rootOpt.innerHTML = `<span>📋 Общий список (без папки)</span>${!item.folder ? '<span style="color:#10b981;">✓</span>' : ''}`;
+        rootOpt.onclick = () => { closeAllModals(); moveLinkToFolder(linkTitle, ''); };
+        listEl.appendChild(rootOpt);
+
+        getAllFolderNames().forEach(fName => {
+            const meta = getFolderMeta(fName);
+            const opt = document.createElement('button');
+            opt.type = 'button';
+            opt.className = 'move-folder-option';
+            opt.style.borderLeft = `4px solid ${meta.color}`;
+            opt.innerHTML = `<span>${escapeHtml(meta.icon)} ${escapeHtml(fName)}</span>${item.folder === fName ? '<span style="color:#10b981;">✓</span>' : ''}`;
+            opt.onclick = () => { closeAllModals(); moveLinkToFolder(linkTitle, fName); };
+            listEl.appendChild(opt);
+        });
+
+        openSpecificModal('moveLinkModal');
+    }
+
     function toggleFavoriteLink(title) {
         if (!title) return;
         const idx = favoriteLinks.indexOf(title);
@@ -1833,8 +2219,7 @@
             showToast('⭐ Таблица закреплена сверху');
         }
         safeSetJSON(STORAGE_KEYS.favLinks, favoriteLinks);
-        const searchInput = document.getElementById('searchInput');
-        renderCards(searchInput ? searchInput.value.trim() : '');
+        renderCards(document.getElementById('searchInput')?.value.trim() || '');
     }
 
     function createLinkCardElement(item, query, showFolderTag = false) {
@@ -1848,8 +2233,21 @@
             cardEl.target = '_blank';
             cardEl.rel = 'noopener noreferrer';
         } else {
-            cardEl.addEventListener('click', () => {
-                showToast('🔒 Доступ открывается только по одобрению руководителя');
+            cardEl.addEventListener('click', () => showToast('🔒 Доступ открывается только по одобрению руководителя'));
+        }
+
+        if (isAdminUser && !isLocked) {
+            cardEl.draggable = true;
+            cardEl.addEventListener('dragstart', (e) => {
+                draggingLinkTitle = item.title;
+                cardEl.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', item.title);
+            });
+            cardEl.addEventListener('dragend', () => {
+                draggingLinkTitle = '';
+                cardEl.classList.remove('dragging');
+                document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
             });
         }
 
@@ -1864,25 +2262,38 @@
         const h3 = document.createElement('h3');
         h3.appendChild(createHighlightedFragment(item.title, query));
         titleWrap.append(iconSpan, h3);
-
         header.appendChild(titleWrap);
 
         if (!isLocked) {
+            const topActions = document.createElement('div');
+            topActions.className = 'link-card-actions-top';
+            if (isAdminUser) {
+                const moveBtn = document.createElement('button');
+                moveBtn.type = 'button';
+                moveBtn.className = 'link-move-btn';
+                moveBtn.setAttribute('data-move-link', item.title);
+                moveBtn.title = 'Переместить в папку';
+                moveBtn.textContent = '📁';
+                topActions.appendChild(moveBtn);
+            }
             const pinBtn = document.createElement('button');
             pinBtn.type = 'button';
             pinBtn.className = 'fav-btn link-fav-btn' + (isPinned ? ' active' : '');
             pinBtn.dataset.linkTitle = item.title;
             pinBtn.title = isPinned ? 'Открепить' : 'Закрепить вверху';
             pinBtn.textContent = isPinned ? '★' : '☆';
-            header.appendChild(pinBtn);
+            topActions.appendChild(pinBtn);
+            header.appendChild(topActions);
         }
 
         cardEl.appendChild(header);
 
         if (showFolderTag && item.folder) {
+            const meta = getFolderMeta(item.folder);
             const fTag = document.createElement('span');
             fTag.className = 'link-folder-tag';
-            fTag.textContent = `📁 ${item.folder}`;
+            fTag.style.borderLeft = `3px solid ${meta.color}`;
+            fTag.textContent = `${meta.icon} ${item.folder}`;
             cardEl.appendChild(fTag);
         }
 
@@ -1892,7 +2303,7 @@
 
         const actionDiv = document.createElement('div');
         actionDiv.className = 'link-card-action';
-        actionDiv.textContent = isLocked ? '🔒 Доступ закрыт' : 'Открыть ↗';
+        actionDiv.innerHTML = `<span>${isLocked ? '🔒 Доступ закрыт' : 'Открыть ↗'}</span>${isAdminUser && !isLocked ? '<span class="drag-hint">⠿ тяните в папку</span>' : ''}`;
 
         cardEl.append(descDiv, actionDiv);
         return cardEl;
@@ -1907,7 +2318,6 @@
 
         const searchTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
 
-        // При активном поиске ищем сразу по всем таблицам (включая вложенные в папки)
         if (searchTerms.length > 0) {
             const matched = linksData.filter(link => searchTerms.every(term => link.searchIndex.includes(term)));
             if (matched.length === 0) {
@@ -1921,24 +2331,45 @@
             return;
         }
 
-        // Если открыта конкретная папка
+        // Внутри открытой папки
         if (currentLinkFolder) {
+            const meta = getFolderMeta(currentLinkFolder);
             const folderItems = linksData.filter(l => l.folder === currentLinkFolder);
+
             subToolbar.innerHTML = `
                 <div class="links-toolbar">
                     <div class="folder-breadcrumb">
-                        <button type="button" class="back-folder-btn" id="btnBackFolders">← Назад</button>
-                        <span>📁 ${escapeHtml(currentLinkFolder)} <span style="color:var(--text-muted);font-weight:600;font-size:12px;">(${folderItems.length})</span></span>
+                        <button type="button" class="back-folder-btn" id="btnBackFolders">← Все папки</button>
+                        <span style="color:${escapeHtml(meta.color)}; font-size:18px;">${escapeHtml(meta.icon)}</span>
+                        <span>${escapeHtml(currentLinkFolder)} <span style="color:var(--text-muted);font-weight:600;font-size:12px;">(${folderItems.length})</span></span>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        ${isAdminUser ? `<div class="root-drop-zone" id="rootDropZone">📤 Перетяните сюда, чтобы убрать из папки</div>` : ''}
+                        ${isAdminUser ? `<button type="button" class="create-folder-btn" id="btnEditCurrentFolder">🎨 Настроить папку</button>` : ''}
                     </div>
                 </div>
             `;
-            document.getElementById('btnBackFolders').onclick = () => {
-                currentLinkFolder = '';
-                renderCards('');
-            };
+
+            document.getElementById('btnBackFolders').onclick = () => { currentLinkFolder = ''; renderCards(''); };
+            if (isAdminUser) {
+                const editBtn = document.getElementById('btnEditCurrentFolder');
+                if (editBtn) editBtn.onclick = () => openFolderModal(currentLinkFolder);
+
+                const dropZone = document.getElementById('rootDropZone');
+                if (dropZone) {
+                    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+                    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+                    dropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.remove('drag-over');
+                        const title = draggingLinkTitle || e.dataTransfer.getData('text/plain');
+                        if (title) moveLinkToFolder(title, '');
+                    });
+                }
+            }
 
             if (folderItems.length === 0) {
-                container.innerHTML = '<div class="empty-state"><h3>В этой папке пока пусто</h3></div>';
+                container.innerHTML = '<div class="empty-state"><h3>В этой папке пока пусто</h3><p style="color:var(--text-muted);font-size:13.5px;">Вернитесь назад и перетяните нужные таблицы прямо на эту папку.</p></div>';
                 return;
             }
 
@@ -1949,49 +2380,91 @@
             return;
         }
 
-        // Корневой уровень: закреплённые таблицы -> карточки папок -> таблицы без папки
-        if (linksData.length === 0) {
+        // Корневой экран «Полезных таблиц»
+        if (isAdminUser) {
+            subToolbar.innerHTML = `
+                <div class="links-toolbar">
+                    <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;">💡 Перетягивайте таблицы мышкой прямо на папки (на телефоне — кнопка 📁)</span>
+                    <button type="button" class="create-folder-btn" id="btnCreateFolder">➕ Новая папка</button>
+                </div>
+            `;
+            document.getElementById('btnCreateFolder').onclick = () => openFolderModal('');
+        }
+
+        const allFolders = getAllFolderNames();
+        if (linksData.length === 0 && allFolders.length === 0) {
             container.innerHTML = '<div class="empty-state"><h3>Таблицы не найдены</h3></div>';
             return;
         }
 
         const fragment = document.createDocumentFragment();
 
-        // 1. Закреплённые (избранные) таблицы
+        // 1. Закреплённые таблицы
         const pinnedItems = linksData.filter(l => favoriteLinks.includes(l.title));
         pinnedItems.forEach(item => fragment.appendChild(createLinkCardElement(item, '', true)));
 
-        // 2. Уникальные папки (в порядке появления в таблице)
-        const folderMap = new Map();
-        linksData.forEach(item => {
-            if (item.folder) {
-                if (!folderMap.has(item.folder)) folderMap.set(item.folder, []);
-                folderMap.get(item.folder).push(item);
-            }
-        });
+        // 2. Карточки папок (с цветом, иконкой и зоной Drop)
+        allFolders.forEach(folderName => {
+            const items = linksData.filter(l => l.folder === folderName);
+            const meta = getFolderMeta(folderName);
 
-        folderMap.forEach((items, folderName) => {
             const fCard = document.createElement('div');
             fCard.className = 'folder-card';
+            fCard.style.setProperty('--folder-color', meta.color);
             fCard.setAttribute('data-folder-name', folderName);
+
+            if (isAdminUser) {
+                fCard.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    fCard.classList.add('drag-over');
+                });
+                fCard.addEventListener('dragleave', () => fCard.classList.remove('drag-over'));
+                fCard.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    fCard.classList.remove('drag-over');
+                    const title = draggingLinkTitle || e.dataTransfer.getData('text/plain');
+                    if (title) moveLinkToFolder(title, folderName);
+                });
+            }
 
             const top = document.createElement('div');
             top.className = 'folder-card-top';
-            const icon = document.createElement('span');
-            icon.className = 'folder-icon-wrap';
-            icon.textContent = '📁';
+
+            const iconBadge = document.createElement('div');
+            iconBadge.className = 'folder-icon-badge';
+            iconBadge.textContent = meta.icon;
+
+            const topRight = document.createElement('div');
+            topRight.className = 'folder-top-right';
             const badge = document.createElement('span');
             badge.className = 'folder-count-pill';
             badge.textContent = `${items.length} табл.`;
-            top.append(icon, badge);
+            topRight.appendChild(badge);
+
+            if (isAdminUser) {
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'folder-edit-btn';
+                editBtn.setAttribute('data-edit-folder', folderName);
+                editBtn.title = 'Цвет и иконка папки';
+                editBtn.textContent = '🎨';
+                topRight.appendChild(editBtn);
+            }
+
+            top.append(iconBadge, topRight);
 
             const title = document.createElement('h3');
             title.textContent = folderName;
 
             const preview = document.createElement('div');
             preview.className = 'folder-preview';
-            const names = items.slice(0, 3).map(i => i.title).join(', ');
-            preview.textContent = items.length > 3 ? `${names} и ещё ${items.length - 3}...` : names;
+            if (items.length === 0) {
+                preview.textContent = 'Пустая папка — перетяните сюда таблицы';
+            } else {
+                const names = items.slice(0, 3).map(i => i.title).join(', ');
+                preview.textContent = items.length > 3 ? `${names} и ещё ${items.length - 3}...` : names;
+            }
 
             const action = document.createElement('div');
             action.className = 'folder-open-label';
@@ -2001,13 +2474,15 @@
             fragment.appendChild(fCard);
         });
 
-        // 3. Таблицы без папки (кроме уже показанных в закреплённых)
+        // 3. Таблицы без папки
         const rootItems = linksData.filter(l => !l.folder && !favoriteLinks.includes(l.title));
         rootItems.forEach(item => fragment.appendChild(createLinkCardElement(item, '', false)));
 
         container.textContent = '';
         container.appendChild(fragment);
     }
+
+    /* ================= ОСНОВНОЙ РЕНДЕР ================= */
 
     function renderCards(query = '') {
         const container = document.getElementById('contentArea');
@@ -2016,32 +2491,51 @@
         if (subToolbar) subToolbar.innerHTML = '';
 
         if (currentTab === 'Полезные таблицы') {
+            renderStatusSubBar([]);
             renderLinksTab(query);
             return;
         }
 
-        const filtered = filterAndSortWarehouses(query);
-        renderKpiBar(filtered);
+        const baseAll = applyChipsAndSearch(warehousesData, query);
 
         if (currentTab === '🗺️ Карта сети') {
-            renderMapView(filtered);
+            renderStatusSubBar([]);
+            renderMapView(baseAll);
             return;
         }
+
+        let groupBase = baseAll;
+        if (currentTab === '📦 Склады КБТ/СГТ') groupBase = baseAll.filter(w => !w.isMega);
+        else if (currentTab === 'Ⓜ️ Склады Мега') groupBase = baseAll.filter(w => w.isMega);
+        else if (currentTab === '⭐ Избранное') groupBase = baseAll.filter(w => favorites.includes(w.id));
+
+        renderStatusSubBar(groupBase);
+
+        let filtered = groupBase;
+        if (currentTab === '📦 Склады КБТ/СГТ' || currentTab === 'Ⓜ️ Склады Мега') {
+            if (currentStatusFilter !== 'all') {
+                filtered = groupBase.filter(w => w.statusColor === currentStatusFilter);
+            }
+        }
+        filtered = sortWarehouses(filtered);
+
+        renderKpiBar(filtered);
 
         if (filtered.length === 0) {
             container.className = 'grid';
             let crossHintHtml = '';
-            if (query && currentTab !== 'Все склады') {
-                const allMatches = filterAndSortWarehouses(query, 'Все склады');
-                if (allMatches.length > 0) {
-                    crossHintHtml = `<button type="button" class="cross-tab-btn" data-switch-tab="Все склады">Найдено совпадений во «Всех складах»: ${allMatches.length} → Показать</button>`;
+            if (query) {
+                const otherTab = currentTab === '📦 Склады КБТ/СГТ' ? 'Ⓜ️ Склады Мега' : '📦 Склады КБТ/СГТ';
+                const otherMatches = baseAll.filter(w => otherTab === 'Ⓜ️ Склады Мега' ? w.isMega : !w.isMega);
+                if (otherMatches.length > 0) {
+                    crossHintHtml = `<button type="button" class="cross-tab-btn" data-switch-tab="${otherTab}">Найдено во вкладке «${otherTab}»: ${otherMatches.length} → Перейти</button>`;
                 }
             }
             container.innerHTML = `
                 <div class="empty-state">
                     <span style="font-size:40px;margin-bottom:10px;">🤷‍♂️</span>
                     <h3>Ничего не найдено</h3>
-                    <p style="color:var(--text-muted);font-size:14px;">Попробуйте изменить фильтр или поисковый запрос.</p>
+                    <p style="color:var(--text-muted);font-size:14px;">Попробуйте изменить фильтр статуса или поисковый запрос.</p>
                     ${crossHintHtml}
                 </div>
             `;
@@ -2135,12 +2629,8 @@
                 if (!valueText) return;
                 const item = document.createElement('div');
                 item.className = 'spec-item' + (isFullWidth ? ' full-width' : '');
-                const lbl = document.createElement('span');
-                lbl.className = 'spec-label';
-                lbl.textContent = label;
-                const val = document.createElement('span');
-                val.className = 'spec-value';
-                val.appendChild(createHighlightedFragment(valueText, query));
+                const lbl = document.createElement('span'); lbl.className = 'spec-label'; lbl.textContent = label;
+                const val = document.createElement('span'); val.className = 'spec-value'; val.appendChild(createHighlightedFragment(valueText, query));
                 item.append(lbl, val);
                 specs.appendChild(item);
             };
@@ -2150,16 +2640,13 @@
             addSpec('Выделенная зона СГТ', wh.sgtArea);
             addSpec('Площадь по полу', wh.floorArea);
             addSpec('Совместная площадь (СЦ/СК)', wh.sharedArea, true);
-
             if (specs.hasChildNodes()) card.appendChild(specs);
 
             if (wh.comment) {
                 const noteBox = document.createElement('div');
                 noteBox.className = 'comment-note';
-                const noteIcon = document.createElement('span');
-                noteIcon.textContent = '💬';
-                const noteText = document.createElement('span');
-                noteText.appendChild(createHighlightedFragment(wh.comment, query));
+                const noteIcon = document.createElement('span'); noteIcon.textContent = '💬';
+                const noteText = document.createElement('span'); noteText.appendChild(createHighlightedFragment(wh.comment, query));
                 noteBox.append(noteIcon, noteText);
                 card.appendChild(noteBox);
             }
@@ -2167,22 +2654,17 @@
             if (wh.address) {
                 const addressBox = document.createElement('div');
                 addressBox.className = 'address-box';
-                const addrIcon = document.createElement('span');
-                addrIcon.className = 'address-icon';
-                addrIcon.textContent = '📍';
-                const addrText = document.createElement('span');
-                addrText.appendChild(createHighlightedFragment(wh.address, query));
+                const addrIcon = document.createElement('span'); addrIcon.className = 'address-icon'; addrIcon.textContent = '📍';
+                const addrText = document.createElement('span'); addrText.appendChild(createHighlightedFragment(wh.address, query));
                 addressBox.append(addrIcon, addrText);
                 card.appendChild(addressBox);
             }
 
             const footer = document.createElement('div');
             footer.className = 'card-footer';
-            
             const statusBadge = document.createElement('div');
             statusBadge.className = 'status-badge';
-            const dot = document.createElement('div');
-            dot.className = 'dot';
+            const dot = document.createElement('div'); dot.className = 'dot';
             statusBadge.append(dot, document.createTextNode(wh.statusText));
             footer.appendChild(statusBadge);
 
@@ -2198,7 +2680,6 @@
                 cBtn.textContent = '📌 GPS';
                 btnsWrap.appendChild(cBtn);
             }
-
             if (wh.coords || wh.address) {
                 const mapQuery = encodeURIComponent(wh.coords || wh.address || wh.title);
                 const routeBtn = document.createElement('a');
@@ -2210,7 +2691,6 @@
                 routeBtn.addEventListener('click', (e) => e.stopPropagation());
                 btnsWrap.appendChild(routeBtn);
             }
-            
             footer.appendChild(btnsWrap);
             card.appendChild(footer);
             fragment.appendChild(card);
@@ -2233,9 +2713,8 @@
         safeSetJSON(STORAGE_KEYS.favorites, favorites);
         renderTabs();
         
-        const searchInput = document.getElementById('searchInput');
         if (currentTab === '⭐ Избранное') {
-            renderCards(searchInput ? searchInput.value.trim() : '');
+            renderCards(document.getElementById('searchInput')?.value.trim() || '');
         } else {
             document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(btn => {
                 const isFav = favorites.includes(id);
@@ -2245,29 +2724,47 @@
         }
     }
 
-    function openModal(wh) {
+    function openSpecificModal(modalId) {
         const overlay = document.getElementById('modalOverlay');
-        const modal = document.getElementById('infoModal');
+        const modal = document.getElementById(modalId);
+        if (!overlay || !modal) return;
+        document.querySelectorAll('.modal-bottom.active').forEach(m => m.classList.remove('active'));
+        overlay.style.display = 'block';
+        setTimeout(() => {
+            overlay.classList.add('active');
+            modal.classList.add('active');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllModals() {
+        const overlay = document.getElementById('modalOverlay');
+        if (!overlay) return;
+        overlay.classList.remove('active');
+        document.querySelectorAll('.modal-bottom.active').forEach(m => m.classList.remove('active'));
+        setTimeout(() => {
+            overlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }, 280);
+    }
+
+    function openModal(wh) {
         const listContainer = document.getElementById('modalList');
         const navActions = document.getElementById('modalNavActions');
-        if (!overlay || !modal || !listContainer) return;
+        if (!listContainer || !navActions) return;
 
         const q = encodeURIComponent(wh.coords || wh.address || wh.title);
         navActions.textContent = '';
 
         const yandexLink = document.createElement('a');
         yandexLink.href = `https://yandex.ru/maps/?text=${q}`;
-        yandexLink.target = '_blank';
-        yandexLink.rel = 'noopener noreferrer';
-        yandexLink.className = 'modal-nav-btn';
-        yandexLink.textContent = '🧭 Яндекс.Карты';
+        yandexLink.target = '_blank'; yandexLink.rel = 'noopener noreferrer';
+        yandexLink.className = 'modal-nav-btn'; yandexLink.textContent = '🧭 Яндекс.Карты';
 
         const googleLink = document.createElement('a');
         googleLink.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-        googleLink.target = '_blank';
-        googleLink.rel = 'noopener noreferrer';
-        googleLink.className = 'modal-nav-btn';
-        googleLink.textContent = '🌍 Google Maps';
+        googleLink.target = '_blank'; googleLink.rel = 'noopener noreferrer';
+        googleLink.className = 'modal-nav-btn'; googleLink.textContent = '🌍 Google Maps';
 
         navActions.append(yandexLink, googleLink);
 
@@ -2299,38 +2796,13 @@
             const div = document.createElement('div');
             div.className = 'modal-list-item';
             div.onclick = () => copyToClipboard(item.value, `${item.label} скопировано!`);
-            
-            const title = document.createElement('div');
-            title.className = 'modal-list-title';
-            title.textContent = item.label;
-            
-            const val = document.createElement('div');
-            val.className = 'modal-list-value';
-            val.textContent = item.value;
-            
+            const title = document.createElement('div'); title.className = 'modal-list-title'; title.textContent = item.label;
+            const val = document.createElement('div'); val.className = 'modal-list-value'; val.textContent = item.value;
             div.append(title, val);
             listContainer.appendChild(div);
         });
-        
-        overlay.style.display = 'block';
-        setTimeout(() => {
-            overlay.classList.add('active');
-            modal.classList.add('active');
-        }, 10);
-        document.body.style.overflow = 'hidden';
-    }
 
-    function closeModal() {
-        const overlay = document.getElementById('modalOverlay');
-        const modal = document.getElementById('infoModal');
-        if (!overlay || !modal) return;
-
-        overlay.classList.remove('active');
-        modal.classList.remove('active');
-        setTimeout(() => {
-            overlay.style.display = 'none';
-            document.body.style.overflow = '';
-        }, 280);
+        openSpecificModal('infoModal');
     }
 
     function copyToClipboard(text, msg = 'Данные скопированы!') {
@@ -2338,7 +2810,7 @@
             try {
                 const ta = document.createElement("textarea");
                 ta.value = text;
-                ta.style.position = "fixed"; ta.style.left = "-9999px";
+                ta.style.cssText = "position:fixed;left:-9999px;";
                 document.body.appendChild(ta);
                 ta.focus(); ta.select();
                 document.execCommand('copy');
@@ -2346,7 +2818,6 @@
                 showToast(msg);
             } catch (err) { showToast('Ошибка копирования'); }
         };
-
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallbackCopy);
         } else {
