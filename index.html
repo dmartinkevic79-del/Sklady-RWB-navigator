@@ -36,6 +36,10 @@
             --id-badge-bg: rgba(203, 17, 171, 0.18);
             --id-badge-border: rgba(203, 17, 171, 0.35);
 
+            --mega-badge-text: #c084fc;
+            --mega-badge-bg: rgba(168, 85, 247, 0.18);
+            --mega-badge-border: rgba(168, 85, 247, 0.4);
+
             --tag-type-text: #fbbf24;
             --tag-type-bg: rgba(245, 158, 11, 0.12);
             --tag-type-border: rgba(245, 158, 11, 0.25);
@@ -73,6 +77,10 @@
             --id-badge-text: #86198f;
             --id-badge-bg: rgba(203, 17, 171, 0.1);
             --id-badge-border: rgba(203, 17, 171, 0.25);
+
+            --mega-badge-text: #6b21a8;
+            --mega-badge-bg: rgba(147, 51, 234, 0.12);
+            --mega-badge-border: rgba(147, 51, 234, 0.3);
 
             --tag-type-text: #9a3412;
             --tag-type-bg: rgba(245, 158, 11, 0.12);
@@ -299,6 +307,12 @@
         .warehouse-id-badge:hover { transform: scale(1.05); }
         .warehouse-id-badge:active { transform: scale(0.95); }
 
+        .mega-badge {
+            display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
+            color: var(--mega-badge-text); background: var(--mega-badge-bg); border: 1px solid var(--mega-badge-border);
+            padding: 2px 8px; border-radius: 6px; letter-spacing: 0.3px;
+        }
+
         .fav-btn { background: transparent; border: none; cursor: pointer; font-size: 22px; color: var(--text-muted); opacity: 0.6; transition: all 0.2s; padding: 2px 6px; outline: none; }
         .fav-btn:hover { opacity: 1; transform: scale(1.1); color: #f59e0b; }
         .fav-btn.active { color: #f59e0b; opacity: 1; }
@@ -320,6 +334,12 @@
         .spec-item.full-width { grid-column: 1 / -1; }
         .spec-label { color: var(--text-muted); font-size: 11px; margin-bottom: 2px; font-weight: 500; }
         .spec-value { font-weight: 700; color: var(--text-main); line-height: 1.3; }
+
+        .comment-note {
+            font-size: 12px; color: var(--tag-warning-text); background: var(--tag-warning-bg);
+            border: 1px solid var(--tag-warning-border); padding: 7px 10px; border-radius: 9px;
+            margin-bottom: 10px; line-height: 1.35; display: flex; gap: 6px; align-items: flex-start;
+        }
 
         .address-box { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px; display: flex; gap: 6px; align-items: flex-start; }
         .address-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
@@ -348,23 +368,66 @@
         table.compact-table tr:last-child td { border-bottom: none; }
         table.compact-table tr:hover { background: var(--inner-box-bg); cursor: pointer; }
 
-        /* ПОЛЕЗНЫЕ ТАБЛИЦЫ (С ПОДДЕРЖКОЙ ОГРАНИЧЕНИЯ ДОСТУПА) */
+        /* ПОЛЕЗНЫЕ ТАБЛИЦЫ И ПАПКИ */
+        .links-toolbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-top: 16px; padding: 10px 14px; background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+        .back-folder-btn {
+            background: var(--id-badge-bg); color: var(--id-badge-text); border: 1px solid var(--id-badge-border);
+            padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s;
+        }
+        .back-folder-btn:hover { opacity: 0.85; }
+        .folder-breadcrumb { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+
+        .folder-card {
+            background: var(--card-bg); border: 1px solid var(--id-badge-border); border-radius: 16px;
+            padding: 20px; display: flex; flex-direction: column; cursor: pointer;
+            transition: all 0.2s ease; position: relative; overflow: hidden;
+            background-image: linear-gradient(145deg, rgba(203, 17, 171, 0.06) 0%, transparent 65%);
+        }
+        .folder-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--wb-accent); }
+        .folder-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .folder-icon-wrap { font-size: 30px; line-height: 1; }
+        .folder-count-pill {
+            font-size: 11px; font-weight: 800; color: var(--id-badge-text); background: var(--id-badge-bg);
+            border: 1px solid var(--id-badge-border); padding: 3px 9px; border-radius: 100px;
+        }
+        .folder-card h3 { margin: 0 0 8px 0; font-size: 17px; font-weight: 800; color: var(--text-main); }
+        .folder-preview { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 14px; flex-grow: 1; }
+        .folder-open-label { font-size: 13px; font-weight: 700; color: var(--wb-accent); margin-top: auto; }
+
         .link-card {
             background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
             padding: 20px; display: flex; flex-direction: column; text-decoration: none; color: inherit;
-            transition: all 0.2s ease; cursor: pointer;
+            transition: all 0.2s ease; cursor: pointer; position: relative;
         }
         .link-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--wb-accent); }
         .link-card.locked-card { opacity: 0.72; border-style: dashed; }
         .link-card.locked-card:hover { border-color: #ef4444; transform: none; }
-        .link-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .link-card-icon { font-size: 26px; }
-        .link-card h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text-main); }
+        .link-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .link-card-title-wrap { display: flex; align-items: center; gap: 12px; }
+        .link-card-icon { font-size: 26px; flex-shrink: 0; }
+        .link-card h3 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+        .link-folder-tag {
+            display: inline-block; font-size: 11px; font-weight: 700; color: var(--text-muted);
+            background: var(--inner-box-bg); border: 1px solid var(--border-color);
+            padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content;
+        }
         .link-card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; flex-grow: 1; }
         .link-card-action { font-size: 13px; font-weight: 700; color: var(--wb-accent); margin-top: auto; }
         .link-card.locked-card .link-card-action { color: var(--text-muted); }
 
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center; }
+        .cross-tab-btn {
+            margin-top: 12px; background: var(--id-badge-bg); color: var(--id-badge-text);
+            border: 1px solid var(--id-badge-border); padding: 9px 16px; border-radius: 10px;
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+        }
+        .cross-tab-btn:hover { border-color: var(--wb-accent); }
+
         .footer-copyright { text-align: center; margin-top: auto; padding-top: 32px; padding-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); opacity: 0.5; }
 
         #toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: var(--text-main); color: var(--bg-color); padding: 11px 22px; border-radius: 100px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: bottom 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 6000; white-space: nowrap; }
@@ -474,6 +537,7 @@
 
     <div class="content-padding">
         <div id="kpiBar" class="kpi-bar"></div>
+        <div id="subToolbar"></div>
         <main id="contentArea" class="grid" role="main"></main>
         <div class="footer-copyright">Designed specifically for Surovitsky</div>
     </div>
@@ -500,10 +564,11 @@
         authToken: 'wb_auth_token_v1',
         authUser: 'wb_auth_user_v1',
         favorites: 'wb_wh_favorites_v6',
+        favLinks: 'wb_fav_links_v1',
         theme: 'wb_theme_v1',
         viewMode: 'wb_view_mode_v1',
-        cache: 'wb_wh_cache_sec_v1',
-        linksCache: 'wb_links_cache_sec_v1',
+        cache: 'wb_wh_cache_sec_v2',
+        linksCache: 'wb_links_cache_sec_v2',
         mapUrlCache: 'wb_map_url_sec_v1'
     };
 
@@ -520,11 +585,14 @@
     let linksData = [];
     let serverMapEmbedUrl = '';
     let favorites = [];
+    let favoriteLinks = [];
     let currentTab = 'Все склады';
+    let currentLinkFolder = '';
     let currentChip = 'all';
     let currentSort = 'default';
     let viewMode = 'grid';
     let currentMapSubMode = 'dynamic';
+    let currentMapTypeFilter = 'all'; // 'all' | 'regular' | 'mega'
     let yandexMapInstance = null;
     let searchTimeout = null;
     let toastTimer = null;
@@ -579,6 +647,8 @@
     function initApp() {
         favorites = safeGetJSON(STORAGE_KEYS.favorites, []);
         if (!Array.isArray(favorites)) favorites = [];
+        favoriteLinks = safeGetJSON(STORAGE_KEYS.favLinks, []);
+        if (!Array.isArray(favoriteLinks)) favoriteLinks = [];
         viewMode = safeGetString(STORAGE_KEYS.viewMode, 'grid');
         serverMapEmbedUrl = safeGetString(STORAGE_KEYS.mapUrlCache, '');
         updateViewToggleIcon();
@@ -781,10 +851,12 @@
             serverMapEmbedUrl = data.mapEmbedUrl;
             safeSetString(STORAGE_KEYS.mapUrlCache, serverMapEmbedUrl);
         }
-        if (data.warehouses) {
-            warehousesData = parseSheetTableStrict(data.warehouses);
-            safeSetJSON(STORAGE_KEYS.cache, warehousesData);
-        }
+
+        const regularList = data.warehouses ? parseSheetTableStrict(data.warehouses, false) : [];
+        const megaList = data.megaWarehouses ? parseSheetTableStrict(data.megaWarehouses, true) : [];
+        warehousesData = [...regularList, ...megaList];
+        safeSetJSON(STORAGE_KEYS.cache, warehousesData);
+
         if (data.links) {
             linksData = parseLinksTable(data.links);
             safeSetJSON(STORAGE_KEYS.linksCache, linksData);
@@ -792,6 +864,13 @@
 
         favorites = favorites.filter(favId => warehousesData.some(w => w.id === favId));
         safeSetJSON(STORAGE_KEYS.favorites, favorites);
+
+        favoriteLinks = favoriteLinks.filter(t => linksData.some(l => l.title === t));
+        safeSetJSON(STORAGE_KEYS.favLinks, favoriteLinks);
+
+        if (currentLinkFolder && !linksData.some(l => l.folder === currentLinkFolder)) {
+            currentLinkFolder = '';
+        }
 
         renderTabs();
         const searchInput = document.getElementById('searchInput');
@@ -929,6 +1008,7 @@
                 const btn = event.target.closest('[data-tab]');
                 if (!btn) return;
                 currentTab = btn.dataset.tab;
+                if (currentTab !== 'Полезные таблицы') currentLinkFolder = '';
                 renderTabs();
                 renderCards(searchInput ? searchInput.value.trim() : '');
             });
@@ -952,10 +1032,33 @@
                     return;
                 }
 
+                const linkFavBtn = event.target.closest('.link-fav-btn');
+                if (linkFavBtn) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    toggleFavoriteLink(linkFavBtn.dataset.linkTitle);
+                    return;
+                }
+
                 const favBtn = event.target.closest('.fav-btn');
                 if (favBtn) {
                     event.stopPropagation();
                     toggleFavoriteById(favBtn.dataset.id);
+                    return;
+                }
+
+                const folderCard = event.target.closest('[data-folder-name]');
+                if (folderCard) {
+                    currentLinkFolder = folderCard.getAttribute('data-folder-name');
+                    renderCards(searchInput ? searchInput.value.trim() : '');
+                    return;
+                }
+
+                const crossTabBtn = event.target.closest('[data-switch-tab]');
+                if (crossTabBtn) {
+                    currentTab = crossTabBtn.getAttribute('data-switch-tab');
+                    renderTabs();
+                    renderCards(searchInput ? searchInput.value.trim() : '');
                     return;
                 }
 
@@ -1006,7 +1109,7 @@
                 return;
             }
 
-            if (!isInputFocused && ['1', '2', '3', '4', '5', '6', '7'].includes(event.key)) {
+            if (!isInputFocused && ['1', '2', '3', '4', '5', '6', '7', '8'].includes(event.key)) {
                 const tabBtns = document.querySelectorAll('#tabsContainer .tab-button');
                 const idx = parseInt(event.key, 10) - 1;
                 if (tabBtns[idx]) tabBtns[idx].click();
@@ -1017,6 +1120,9 @@
                 const overlay = document.getElementById('modalOverlay');
                 if (overlay && overlay.classList.contains('active')) {
                     closeModal();
+                } else if (currentTab === 'Полезные таблицы' && currentLinkFolder) {
+                    currentLinkFolder = '';
+                    renderCards(searchEl ? searchEl.value.trim() : '');
                 } else if (document.activeElement === searchEl) {
                     clearSearch(true);
                     searchEl.blur();
@@ -1104,8 +1210,8 @@
         return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
-    function makeStableWarehouseId(title, ids, address) {
-        const base = [normalizeKeyPart(title), (ids || []).join('|'), normalizeKeyPart(address)].join('::');
+    function makeStableWarehouseId(title, ids, address, isMega) {
+        const base = [isMega ? 'mega' : 'std', normalizeKeyPart(title), (ids || []).join('|'), normalizeKeyPart(address)].join('::');
         return 'wh_' + hashString(base);
     }
 
@@ -1135,7 +1241,7 @@
         return m ? parseFloat(m[1]) : 0;
     }
 
-    function parseSheetTableStrict(tableData) {
+    function parseSheetTableStrict(tableData, isMega = false) {
         const rows = tableData.rows || [];
         if (rows.length === 0) return [];
         const parsed = [];
@@ -1221,14 +1327,14 @@
                 statusText = statusRaw || 'Закрыт';
             }
 
-            const whId = makeStableWarehouseId(title, ids, address);
+            const whId = makeStableWarehouseId(title, ids, address, isMega);
             const searchIndex = [
-                title, ids.join(' '), address, coords, area, sgtArea, gates,
+                title, isMega ? 'мега mega' : '', ids.join(' '), address, coords, area, sgtArea, gates,
                 sharedArea, timeZone, type, ownership, statusText, routerStatus, comment
             ].join(' ').toLowerCase();
 
             parsed.push({
-                id: whId, title, ids, whTypeCode, routerStatus, statusText, statusColor,
+                id: whId, isMega, title, ids, whTypeCode, routerStatus, statusText, statusColor,
                 comment, sharedArea, timeZone, fbs, fbsGates, fbo, fboGates, brak,
                 type, ownership, area, areaNum, floorArea, sgtArea, sgtNum, gates, gatesNum, address, coords, searchIndex
             });
@@ -1253,6 +1359,7 @@
             const validUrl = safeUrl(rawUrl);
             const icon = getCellValue(row, 3).trim() || '📊';
             const accessFlag = getCellValue(row, 4).trim();
+            const folder = getCellValue(row, 5).trim();
             const isLocked = (accessFlag === 'LOCKED') || (!validUrl && accessFlag !== 'ALLOWED');
 
             if (validUrl || isLocked) {
@@ -1261,8 +1368,9 @@
                     desc,
                     url: isLocked ? '' : validUrl,
                     icon,
+                    folder,
                     locked: isLocked,
-                    searchIndex: (title + ' ' + desc).toLowerCase()
+                    searchIndex: (title + ' ' + desc + ' ' + folder).toLowerCase()
                 });
             }
         }
@@ -1307,12 +1415,14 @@
             return btn;
         };
 
+        const megaCount = warehousesData.filter(w => w.isMega).length;
         const activeCount = warehousesData.filter(w => w.statusColor === 'green').length;
         const pendingCount = warehousesData.filter(w => w.statusColor === 'yellow').length;
         const closedCount = warehousesData.filter(w => w.statusColor === 'red').length;
         const mapCount = warehousesData.filter(w => w.coords && w.coords.includes(',')).length;
 
         container.appendChild(createTab('Все склады', warehousesData.length, currentTab === 'Все склады'));
+        container.appendChild(createTab('Ⓜ️ Склады Мега', megaCount, currentTab === 'Ⓜ️ Склады Мега'));
         container.appendChild(createTab('🟢 Активные', activeCount, currentTab === '🟢 Активные'));
         if (pendingCount > 0 || currentTab === '🟡 Ожидаются') {
             container.appendChild(createTab('🟡 Ожидаются', pendingCount, currentTab === '🟡 Ожидаются'));
@@ -1349,14 +1459,16 @@
         return fragment;
     }
 
-    function filterAndSortWarehouses(query) {
+    function filterAndSortWarehouses(query, overrideTab = null) {
+        const targetTab = overrideTab || currentTab;
         const searchTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
 
         let list = warehousesData.filter(wh => {
-            if (currentTab === '⭐ Избранное' && !favorites.includes(wh.id)) return false;
-            if (currentTab === '🟢 Активные' && wh.statusColor !== 'green') return false;
-            if (currentTab === '🟡 Ожидаются' && wh.statusColor !== 'yellow') return false;
-            if (currentTab === '🔴 Закрытые' && wh.statusColor !== 'red') return false;
+            if (targetTab === 'Ⓜ️ Склады Мега' && !wh.isMega) return false;
+            if (targetTab === '⭐ Избранное' && !favorites.includes(wh.id)) return false;
+            if (targetTab === '🟢 Активные' && wh.statusColor !== 'green') return false;
+            if (targetTab === '🟡 Ожидаются' && wh.statusColor !== 'yellow') return false;
+            if (targetTab === '🔴 Закрытые' && wh.statusColor !== 'red') return false;
 
             if (currentChip === 'only_sgt' && wh.type !== 'СГТ') return false;
             if (currentChip === 'sk_sgt' && wh.type !== 'СК + СГТ') return false;
@@ -1431,19 +1543,35 @@
         const container = document.getElementById('contentArea');
         container.className = '';
 
+        const withCoords = filtered.filter(wh => wh.coords && wh.coords.includes(','));
+        const megaMapCount = withCoords.filter(wh => wh.isMega).length;
+        const regMapCount = withCoords.length - megaMapCount;
+
+        const mapFiltered = withCoords.filter(wh => {
+            if (currentMapTypeFilter === 'mega') return wh.isMega;
+            if (currentMapTypeFilter === 'regular') return !wh.isMega;
+            return true;
+        });
+
         container.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; margin-bottom:10px;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     <button type="button" class="chip ${currentMapSubMode === 'dynamic' ? 'active' : ''}" id="btnMapDynamic">
-                        🟢 Живые статусы из таблицы (${filtered.length})
+                        🟢 Живые статусы (${withCoords.length})
                     </button>
                     <button type="button" class="chip ${currentMapSubMode === 'constructor' ? 'active' : ''}" id="btnMapConstructor">
-                        📐 Схема из Конструктора (по ссылке)
+                        📐 Схема из Конструктора
                     </button>
+                    ${currentMapSubMode === 'dynamic' ? `
+                        <span style="opacity:0.3;">|</span>
+                        <button type="button" class="chip ${currentMapTypeFilter === 'all' ? 'active' : ''}" data-map-filter="all">Все (${withCoords.length})</button>
+                        <button type="button" class="chip ${currentMapTypeFilter === 'regular' ? 'active' : ''}" data-map-filter="regular">● Обычные (${regMapCount})</button>
+                        <button type="button" class="chip ${currentMapTypeFilter === 'mega' ? 'active' : ''}" data-map-filter="mega">Ⓜ️ Мега (${megaMapCount})</button>
+                    ` : ''}
                 </div>
                 <div style="font-size:12px; color:var(--text-muted);">
                     ${currentMapSubMode === 'dynamic' 
-                        ? 'Цвет меток меняется автоматически по столбцу «Статус ЛО»' 
+                        ? 'Буква «М» — склады Мега • Точки — основной справочник' 
                         : 'Ссылка берется из вкладки «Таблицы» (строка «Карта сети»)'}
                 </div>
             </div>
@@ -1458,6 +1586,12 @@
             currentMapSubMode = 'constructor';
             renderMapView(filtered);
         };
+        container.querySelectorAll('[data-map-filter]').forEach(btn => {
+            btn.onclick = () => {
+                currentMapTypeFilter = btn.getAttribute('data-map-filter');
+                renderMapView(filtered);
+            };
+        });
 
         const mapBox = document.getElementById('mapContainer');
 
@@ -1506,42 +1640,66 @@
                 controls: ['zoomControl', 'fullscreenControl', 'typeSelector']
             });
 
-            const collection = new ymaps.GeoObjectCollection();
+            const clusterer = new ymaps.Clusterer({
+                preset: 'islands#invertedVioletClusterIcons',
+                groupByCoordinates: false,
+                clusterDisableClickZoom: false,
+                clusterHideIconOnBalloonOpen: false,
+                geoObjectHideIconOnBalloonOpen: false
+            });
 
-            filtered.forEach(wh => {
-                if (!wh.coords) return;
+            const placemarks = [];
+
+            mapFiltered.forEach(wh => {
                 const parts = wh.coords.split(',').map(s => parseFloat(s.trim()));
                 if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return;
 
-                let preset = 'islands#redDotIcon';
-                if (wh.statusColor === 'green') preset = 'islands#greenDotIcon';
-                else if (wh.statusColor === 'yellow') preset = 'islands#yellowDotIcon';
+                let preset;
+                if (wh.isMega) {
+                    // Метка с буквой «М» внутри для складов Мега
+                    preset = 'islands#redIcon';
+                    if (wh.statusColor === 'green') preset = 'islands#greenIcon';
+                    else if (wh.statusColor === 'yellow') preset = 'islands#yellowIcon';
+                } else {
+                    // Обычная точка для основного справочника
+                    preset = 'islands#redDotIcon';
+                    if (wh.statusColor === 'green') preset = 'islands#greenDotIcon';
+                    else if (wh.statusColor === 'yellow') preset = 'islands#yellowDotIcon';
+                }
 
                 const idsText = wh.ids.length ? `ID: ${wh.ids.join(', ')}` : '';
-                const placemark = new ymaps.Placemark(parts, {
-                    balloonContentHeader: `<b>${escapeHtml(wh.title)}</b>`,
+                const megaTagHtml = wh.isMega
+                    ? '<span style="background:#7e22ce;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:5px;">Ⓜ️ МЕГА</span>'
+                    : '';
+
+                const props = {
+                    balloonContentHeader: `${megaTagHtml}<b>${escapeHtml(wh.title)}</b>`,
                     balloonContentBody: `
                         <div style="font-size:12px; line-height:1.5;">
-                            <div style="color:#cb11ab; font-weight:700;">${escapeHtml(idsText)} • ${escapeHtml(wh.statusText)}</div>
+                            <div style="color:#cb11ab; font-weight:700;">${escapeHtml(idsText)}${idsText ? ' • ' : ''}${escapeHtml(wh.statusText)}</div>
                             <div>Площадь ЛО: <b>${escapeHtml(wh.area || '—')}</b> | Ворота СГТ: <b>${escapeHtml(wh.gates || '—')}</b></div>
+                            ${wh.comment ? `<div style="color:#b45309; margin-top:3px;">💬 ${escapeHtml(wh.comment)}</div>` : ''}
                             <div style="color:#64748b; margin-top:4px;">${escapeHtml(wh.address || '')}</div>
                             <div style="margin-top:8px;">
                                 <a href="https://yandex.ru/maps/?text=${encodeURIComponent(wh.coords)}" target="_blank" rel="noopener noreferrer" style="background:#cb11ab; color:#fff; padding:5px 10px; border-radius:6px; text-decoration:none; font-weight:700; display:inline-block;">🗺️ Построить маршрут</a>
                             </div>
                         </div>
                     `,
-                    hintContent: `${escapeHtml(wh.title)} (${escapeHtml(wh.statusText)})`
-                }, {
-                    preset: preset
-                });
+                    hintContent: `${wh.isMega ? '[МЕГА] ' : ''}${escapeHtml(wh.title)} (${escapeHtml(wh.statusText)})`
+                };
 
-                collection.add(placemark);
+                if (wh.isMega) {
+                    props.iconContent = 'М';
+                }
+
+                placemarks.push(new ymaps.Placemark(parts, props, { preset }));
             });
 
-            yandexMapInstance.geoObjects.add(collection);
+            clusterer.add(placemarks);
+            yandexMapInstance.geoObjects.add(clusterer);
 
-            if (collection.getLength() > 0) {
-                yandexMapInstance.setBounds(collection.getBounds(), { checkZoomRange: true, zoomMargin: 35 });
+            if (placemarks.length > 0) {
+                yandexMapInstance.setBounds(clusterer.getBounds(), { checkZoomRange: true, zoomMargin: 35 });
             }
         });
     }
@@ -1583,6 +1741,13 @@
 
             const tdTitle = document.createElement('td');
             tdTitle.style.fontWeight = '800';
+            if (wh.isMega) {
+                const mBadge = document.createElement('span');
+                mBadge.className = 'mega-badge';
+                mBadge.style.marginRight = '6px';
+                mBadge.textContent = 'Ⓜ️ МЕГА';
+                tdTitle.appendChild(mBadge);
+            }
             tdTitle.appendChild(createHighlightedFragment(wh.title, query));
             tr.appendChild(tdTitle);
 
@@ -1657,59 +1822,201 @@
         container.appendChild(wrapper);
     }
 
-    function renderCards(query = '') {
+    function toggleFavoriteLink(title) {
+        if (!title) return;
+        const idx = favoriteLinks.indexOf(title);
+        if (idx > -1) {
+            favoriteLinks.splice(idx, 1);
+            showToast('Таблица откреплена');
+        } else {
+            favoriteLinks.push(title);
+            showToast('⭐ Таблица закреплена сверху');
+        }
+        safeSetJSON(STORAGE_KEYS.favLinks, favoriteLinks);
+        const searchInput = document.getElementById('searchInput');
+        renderCards(searchInput ? searchInput.value.trim() : '');
+    }
+
+    function createLinkCardElement(item, query, showFolderTag = false) {
+        const isLocked = item.locked || !item.url;
+        const isPinned = favoriteLinks.includes(item.title);
+        const cardEl = document.createElement(isLocked ? 'div' : 'a');
+        cardEl.className = 'link-card' + (isLocked ? ' locked-card' : '');
+
+        if (!isLocked) {
+            cardEl.href = item.url;
+            cardEl.target = '_blank';
+            cardEl.rel = 'noopener noreferrer';
+        } else {
+            cardEl.addEventListener('click', () => {
+                showToast('🔒 Доступ открывается только по одобрению руководителя');
+            });
+        }
+
+        const header = document.createElement('div');
+        header.className = 'link-card-header';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'link-card-title-wrap';
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'link-card-icon';
+        iconSpan.textContent = isLocked ? '🔒' : item.icon;
+        const h3 = document.createElement('h3');
+        h3.appendChild(createHighlightedFragment(item.title, query));
+        titleWrap.append(iconSpan, h3);
+
+        header.appendChild(titleWrap);
+
+        if (!isLocked) {
+            const pinBtn = document.createElement('button');
+            pinBtn.type = 'button';
+            pinBtn.className = 'fav-btn link-fav-btn' + (isPinned ? ' active' : '');
+            pinBtn.dataset.linkTitle = item.title;
+            pinBtn.title = isPinned ? 'Открепить' : 'Закрепить вверху';
+            pinBtn.textContent = isPinned ? '★' : '☆';
+            header.appendChild(pinBtn);
+        }
+
+        cardEl.appendChild(header);
+
+        if (showFolderTag && item.folder) {
+            const fTag = document.createElement('span');
+            fTag.className = 'link-folder-tag';
+            fTag.textContent = `📁 ${item.folder}`;
+            cardEl.appendChild(fTag);
+        }
+
+        const descDiv = document.createElement('div');
+        descDiv.className = 'link-card-desc';
+        descDiv.appendChild(createHighlightedFragment(item.desc, query));
+
+        const actionDiv = document.createElement('div');
+        actionDiv.className = 'link-card-action';
+        actionDiv.textContent = isLocked ? '🔒 Доступ закрыт' : 'Открыть ↗';
+
+        cardEl.append(descDiv, actionDiv);
+        return cardEl;
+    }
+
+    function renderLinksTab(query) {
         const container = document.getElementById('contentArea');
-        if (!container) return;
+        const subToolbar = document.getElementById('subToolbar');
+        renderKpiBar([]);
+        container.className = 'grid';
+        subToolbar.innerHTML = '';
 
-        if (currentTab === 'Полезные таблицы') {
-            renderKpiBar([]);
-            container.className = 'grid';
-            const searchTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
-            const filteredLinks = linksData.filter(link => searchTerms.every(term => link.searchIndex.includes(term)));
+        const searchTerms = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
 
-            if (filteredLinks.length === 0) {
+        // При активном поиске ищем сразу по всем таблицам (включая вложенные в папки)
+        if (searchTerms.length > 0) {
+            const matched = linksData.filter(link => searchTerms.every(term => link.searchIndex.includes(term)));
+            if (matched.length === 0) {
                 container.innerHTML = '<div class="empty-state"><h3>Таблицы не найдены</h3></div>';
+                return;
+            }
+            const fragment = document.createDocumentFragment();
+            matched.forEach(item => fragment.appendChild(createLinkCardElement(item, query, true)));
+            container.textContent = '';
+            container.appendChild(fragment);
+            return;
+        }
+
+        // Если открыта конкретная папка
+        if (currentLinkFolder) {
+            const folderItems = linksData.filter(l => l.folder === currentLinkFolder);
+            subToolbar.innerHTML = `
+                <div class="links-toolbar">
+                    <div class="folder-breadcrumb">
+                        <button type="button" class="back-folder-btn" id="btnBackFolders">← Назад</button>
+                        <span>📁 ${escapeHtml(currentLinkFolder)} <span style="color:var(--text-muted);font-weight:600;font-size:12px;">(${folderItems.length})</span></span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('btnBackFolders').onclick = () => {
+                currentLinkFolder = '';
+                renderCards('');
+            };
+
+            if (folderItems.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>В этой папке пока пусто</h3></div>';
                 return;
             }
 
             const fragment = document.createDocumentFragment();
-            filteredLinks.forEach(item => {
-                const isLocked = item.locked || !item.url;
-                const cardEl = document.createElement(isLocked ? 'div' : 'a');
-                cardEl.className = 'link-card' + (isLocked ? ' locked-card' : '');
-
-                if (!isLocked) {
-                    cardEl.href = item.url;
-                    cardEl.target = '_blank';
-                    cardEl.rel = 'noopener noreferrer';
-                } else {
-                    cardEl.addEventListener('click', () => {
-                        showToast('🔒 Доступ открывается только по одобрению руководителя');
-                    });
-                }
-
-                const header = document.createElement('div');
-                header.className = 'link-card-header';
-                const iconSpan = document.createElement('span');
-                iconSpan.className = 'link-card-icon';
-                iconSpan.textContent = isLocked ? '🔒' : item.icon;
-                const h3 = document.createElement('h3');
-                h3.appendChild(createHighlightedFragment(item.title, query));
-                header.append(iconSpan, h3);
-
-                const descDiv = document.createElement('div');
-                descDiv.className = 'link-card-desc';
-                descDiv.appendChild(createHighlightedFragment(item.desc, query));
-
-                const actionDiv = document.createElement('div');
-                actionDiv.className = 'link-card-action';
-                actionDiv.textContent = isLocked ? '🔒 Доступ закрыт' : 'Открыть ↗';
-
-                cardEl.append(header, descDiv, actionDiv);
-                fragment.appendChild(cardEl);
-            });
+            folderItems.forEach(item => fragment.appendChild(createLinkCardElement(item, '', false)));
             container.textContent = '';
             container.appendChild(fragment);
+            return;
+        }
+
+        // Корневой уровень: закреплённые таблицы -> карточки папок -> таблицы без папки
+        if (linksData.length === 0) {
+            container.innerHTML = '<div class="empty-state"><h3>Таблицы не найдены</h3></div>';
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        // 1. Закреплённые (избранные) таблицы
+        const pinnedItems = linksData.filter(l => favoriteLinks.includes(l.title));
+        pinnedItems.forEach(item => fragment.appendChild(createLinkCardElement(item, '', true)));
+
+        // 2. Уникальные папки (в порядке появления в таблице)
+        const folderMap = new Map();
+        linksData.forEach(item => {
+            if (item.folder) {
+                if (!folderMap.has(item.folder)) folderMap.set(item.folder, []);
+                folderMap.get(item.folder).push(item);
+            }
+        });
+
+        folderMap.forEach((items, folderName) => {
+            const fCard = document.createElement('div');
+            fCard.className = 'folder-card';
+            fCard.setAttribute('data-folder-name', folderName);
+
+            const top = document.createElement('div');
+            top.className = 'folder-card-top';
+            const icon = document.createElement('span');
+            icon.className = 'folder-icon-wrap';
+            icon.textContent = '📁';
+            const badge = document.createElement('span');
+            badge.className = 'folder-count-pill';
+            badge.textContent = `${items.length} табл.`;
+            top.append(icon, badge);
+
+            const title = document.createElement('h3');
+            title.textContent = folderName;
+
+            const preview = document.createElement('div');
+            preview.className = 'folder-preview';
+            const names = items.slice(0, 3).map(i => i.title).join(', ');
+            preview.textContent = items.length > 3 ? `${names} и ещё ${items.length - 3}...` : names;
+
+            const action = document.createElement('div');
+            action.className = 'folder-open-label';
+            action.textContent = 'Открыть папку →';
+
+            fCard.append(top, title, preview, action);
+            fragment.appendChild(fCard);
+        });
+
+        // 3. Таблицы без папки (кроме уже показанных в закреплённых)
+        const rootItems = linksData.filter(l => !l.folder && !favoriteLinks.includes(l.title));
+        rootItems.forEach(item => fragment.appendChild(createLinkCardElement(item, '', false)));
+
+        container.textContent = '';
+        container.appendChild(fragment);
+    }
+
+    function renderCards(query = '') {
+        const container = document.getElementById('contentArea');
+        const subToolbar = document.getElementById('subToolbar');
+        if (!container) return;
+        if (subToolbar) subToolbar.innerHTML = '';
+
+        if (currentTab === 'Полезные таблицы') {
+            renderLinksTab(query);
             return;
         }
 
@@ -1723,7 +2030,21 @@
 
         if (filtered.length === 0) {
             container.className = 'grid';
-            container.innerHTML = `<div class="empty-state"><span style="font-size:40px;margin-bottom:10px;">🤷‍♂️</span><h3>Ничего не найдено</h3><p style="color:var(--text-muted);font-size:14px;">Попробуйте изменить фильтр или поисковый запрос.</p></div>`;
+            let crossHintHtml = '';
+            if (query && currentTab !== 'Все склады') {
+                const allMatches = filterAndSortWarehouses(query, 'Все склады');
+                if (allMatches.length > 0) {
+                    crossHintHtml = `<button type="button" class="cross-tab-btn" data-switch-tab="Все склады">Найдено совпадений во «Всех складах»: ${allMatches.length} → Показать</button>`;
+                }
+            }
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span style="font-size:40px;margin-bottom:10px;">🤷‍♂️</span>
+                    <h3>Ничего не найдено</h3>
+                    <p style="color:var(--text-muted);font-size:14px;">Попробуйте изменить фильтр или поисковый запрос.</p>
+                    ${crossHintHtml}
+                </div>
+            `;
             return;
         }
 
@@ -1748,9 +2069,15 @@
             const titleGroup = document.createElement('div');
             titleGroup.className = 'card-title-group';
 
-            if (wh.ids.length > 0) {
+            if (wh.isMega || wh.ids.length > 0) {
                 const idContainer = document.createElement('div');
                 idContainer.className = 'id-badges-container';
+                if (wh.isMega) {
+                    const megaBadge = document.createElement('span');
+                    megaBadge.className = 'mega-badge';
+                    megaBadge.textContent = 'Ⓜ️ МЕГА';
+                    idContainer.appendChild(megaBadge);
+                }
                 wh.ids.forEach(idVal => {
                     const badge = document.createElement('span');
                     badge.className = 'warehouse-id-badge';
@@ -1825,6 +2152,17 @@
             addSpec('Совместная площадь (СЦ/СК)', wh.sharedArea, true);
 
             if (specs.hasChildNodes()) card.appendChild(specs);
+
+            if (wh.comment) {
+                const noteBox = document.createElement('div');
+                noteBox.className = 'comment-note';
+                const noteIcon = document.createElement('span');
+                noteIcon.textContent = '💬';
+                const noteText = document.createElement('span');
+                noteText.appendChild(createHighlightedFragment(wh.comment, query));
+                noteBox.append(noteIcon, noteText);
+                card.appendChild(noteBox);
+            }
 
             if (wh.address) {
                 const addressBox = document.createElement('div');
@@ -1934,7 +2272,7 @@
         navActions.append(yandexLink, googleLink);
 
         const fields = [
-            { label: 'Склад', value: wh.title },
+            { label: 'Склад', value: wh.isMega ? `${wh.title} (Мега)` : wh.title },
             { label: 'ID Блоков', value: wh.ids.join(', ') },
             { label: 'Статус ЛО', value: wh.statusText },
             { label: 'Маршрутизатор', value: wh.routerStatus },
