@@ -532,7 +532,8 @@ function parseWarehouses(gviz,isMega){
     area:find(/площад.*ло|общ.*площад|^площад/),
     floor:find(/по\s*полу|пол/),
     sgt:find(/зон.*сгт|площад.*сгт|сгт.*м|кбт.*м|^сгт$/),
-    gates:find(/ворот/),
+    // Берём строго столбец W (индекс 22); если на листе меньше колонок — ищем по заголовку
+    gates:rows[0].length>22?22:find(/ворот/),
     fbo:find(/фбо|fbo/),
     fbs:find(/фбс|fbs/),
     brak:find(/брак/),
