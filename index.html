@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Склады WB — Навигатор сети</title>
 <meta name="theme-color" content="#0a0a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -98,6 +101,7 @@ svg.i.xs{width:14px;height:14px}
 .ibtn:hover{color:var(--text);border-color:var(--line2)}
 .ibtn:active{transform:scale(.94)}
 .ibtn.on{color:var(--accent);border-color:rgba(214,31,180,.4)}
+.ibtn.ready{background:var(--grad);color:#fff;border:none;box-shadow:0 6px 18px -6px rgba(214,31,180,.7)}
 
 .search{position:relative;display:flex;align-items:center}
 .search svg{position:absolute;left:14px;color:var(--muted)}
@@ -236,7 +240,7 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
 .opt b{font-size:14px;font-weight:600;display:block}
 .opt span{font-size:12px;color:var(--muted)}
 
-/* FORMS IN SHEET */
+/* FORMS & INSTALL SHEET */
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .fld label{font-size:12px;font-weight:700;color:var(--muted)}
 .fld input,.fld select{height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:14px;padding:0 12px;outline:none}
@@ -248,6 +252,9 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
 .u-badge{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px}
 .u-badge.ok{background:rgba(34,197,94,.14);color:var(--green)}
 .u-badge.blk{background:rgba(239,68,68,.14);color:var(--red)}
+.inst-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font-size:13.5px;line-height:1.5}
+.inst-card b{display:block;margin-bottom:4px;font-size:14px}
+.inst-card span{color:var(--muted)}
 
 /* TABBAR (mobile) */
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:space-around;background:var(--glass);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line2);border-radius:24px;padding:8px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5)}
@@ -328,6 +335,7 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
     </div>
     <nav id="sideNav"></nav>
     <div class="side-bottom">
+      <button class="nav-item" data-act="install" title="Установить приложение"><svg class="i" viewBox="0 0 24 24" data-i="download"></svg><span class="nav-txt">Установить</span></button>
       <button class="nav-item" data-act="theme" title="Тема оформления"><svg class="i" viewBox="0 0 24 24" data-i="moon"></svg><span class="nav-txt">Тема оформления</span></button>
       <div class="user-card" title="Профиль">
         <div class="avatar" id="sideAvatar">WB</div>
@@ -344,6 +352,7 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
           <div class="h-sub"><span class="live-dot"></span><span id="pageSub">Синхронизация…</span></div>
         </div>
         <div class="h-actions">
+          <button class="ibtn" data-act="install" id="installBtn" title="Установить приложение"><svg class="i" viewBox="0 0 24 24" data-i="download"></svg></button>
           <button class="ibtn" data-act="near" id="nearBtn" title="Ближайшие ко мне"><svg class="i" viewBox="0 0 24 24" data-i="locate"></svg></button>
           <button class="ibtn" data-act="refresh" id="refreshBtn" title="Обновить с сервера"><svg class="i" viewBox="0 0 24 24" data-i="refresh"></svg></button>
           <button class="ibtn" data-act="theme" title="Тема"><svg class="i" viewBox="0 0 24 24" data-i="sun"></svg></button>
@@ -399,10 +408,52 @@ msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
 ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
 users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-plus:'<path d="M5 12h14"/><path d="M12 5v14"/>'
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'
 };
 const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
 const hydrate=root=>root.querySelectorAll('svg[data-i]').forEach(s=>{s.innerHTML=ICONS[s.dataset.i]||'';s.removeAttribute('data-i')});
+
+/* ---------- PWA УСТАНОВКА ---------- */
+let deferredInstallPrompt=null;
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  const btn=document.getElementById('installBtn');
+  if(btn)btn.classList.add('ready');
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  const btn=document.getElementById('installBtn');
+  if(btn)btn.style.display='none';
+  toast('✓ Приложение установлено');
+});
+
+async function handleInstallClick(){
+  if(isStandalone()){toast('Приложение уже установлено');return}
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const {outcome}=await deferredInstallPrompt.userChoice;
+    if(outcome==='accepted')toast('Установка запущена…');
+    deferredInstallPrompt=null;
+    document.getElementById('installBtn')?.classList.remove('ready');
+    return;
+  }
+  openInstallSheet();
+}
+
+function openInstallSheet(){
+  openSheet(`<div class="grab"></div>
+    <div class="s-head"><div><h3>Установить приложение</h3><div class="h-sub">Запуск в отдельном окне с рабочего стола</div></div><button class="s-close" data-close>${ic('x','i sm')}</button></div>
+    <div class="inst-card"><b>Windows (Chrome / Edge / Яндекс)</b><span>Нажмите на значок установки справа в адресной строке (монитор со стрелкой вниз) или откройте меню браузера → <b>Приложения → Установить сайт как приложение</b>.</span></div>
+    <div class="inst-card"><b>Android (Chrome)</b><span>Нажмите меню <b>⋮</b> справа сверху → <b>Установить приложение</b> (или «Добавить на гл. экран»).</span></div>
+    <div class="inst-card"><b>iPhone (Safari)</b><span>Нажмите кнопку <b>Поделиться</b> внизу экрана → <b>На экран «Домой»</b> → <b>Добавить</b>.</span></div>`);
+}
 
 /* ---------- ХРАНИЛИЩЕ И СОСТОЯНИЕ ---------- */
 const LS={
@@ -453,6 +504,27 @@ function normalizeYandexEmbed(url){
   const m=u.match(/um=constructor[^&]+/);
   if(m&&!u.includes('map-widget'))return 'https://yandex.ru/map-widget/v1/?'+m[0]+'&source=constructor';
   return u;
+}
+
+/** Собирает полную текстовую карточку склада для копирования */
+function formatFullWarehouseText(w){
+  const lines=[w.title];
+  if(w.extra&&w.extra.length){
+    w.extra.forEach(([k,v])=>{
+      const val=String(v||'').trim();
+      const key=String(k||'').trim();
+      if(!val||val===w.title)return;
+      lines.push(`${key}: ${val}`);
+    });
+  }else{
+    if(w.ids.length)lines.push(`ID: ${w.ids.join(', ')}`);
+    if(w.statusText)lines.push(`Статус: ${w.statusText}`);
+    if(w.addr)lines.push(`Адрес: ${w.addr}`);
+    if(w.c)lines.push(`Координаты: ${w.c.join(', ')}`);
+  }
+  const note=(S.notes[w.id]||'').trim();
+  if(note)lines.push(`\nЛичная заметка: ${note}`);
+  return lines.join('\n');
 }
 
 /* ---------- API ---------- */
@@ -532,7 +604,7 @@ function parseWarehouses(gviz,isMega){
     area:find(/площад.*ло|общ.*площад|^площад/),
     floor:find(/по\s*полу|пол/),
     sgt:find(/зон.*сгт|площад.*сгт|сгт.*м|кбт.*м|^сгт$/),
-    // Берём строго столбец W (индекс 22); если на листе меньше колонок — ищем по заголовку
+    // Берём строго столбец W (индекс 22); если колонок меньше — ищем по заголовку
     gates:rows[0].length>22?22:find(/ворот/),
     fbo:find(/фбо|fbo/),
     fbs:find(/фбс|fbs/),
@@ -881,8 +953,9 @@ function profileView(){
     <div class="group">
       <button class="opt" data-act="users"><span class="oi">${ic('users')}</span><div><b>Сотрудники и доступы</b><span>Добавление, PIN-коды, роли и блокировка</span></div></button>
     </div>`:''}
-    <div class="s-sec">Настройки</div>
+    <div class="s-sec">Приложение и настройки</div>
     <div class="group">
+      <button class="opt" data-act="install"><span class="oi">${ic('download')}</span><div><b>Установить на устройство</b><span>Windows, Android, iPhone — запуск без браузера</span></div></button>
       <button class="opt" data-act="resetnav"><span class="oi">${ic('nav')}</span><div><b>Навигатор по умолчанию</b><span>${S.navApp?navNames[S.navApp]+' (нажмите для сброса)':'Спрашивать каждый раз'}</span></div></button>
       <button class="opt" data-act="theme"><span class="oi">${ic('moon')}</span><div><b>Тема оформления</b><span>Переключить тёмную / светлую</span></div></button>
       <button class="opt" data-act="share"><span class="oi">${ic('share')}</span><div><b>Поделиться приложением</b><span>Скопировать ссылку</span></div></button>
@@ -1063,7 +1136,11 @@ document.addEventListener('click',async e=>{
     if(document.getElementById('rememberNav')?.checked){S.navApp=el.dataset.navapp;localStorage.setItem('wb_nav_app',S.navApp)}
     closeSheet();if(w)launchNav(el.dataset.navapp,w);return;
   }
-  if(el=g('[data-copyall]')){const w=W.find(x=>x.id===el.dataset.copyall);if(w)copy(`${w.title}\nID: ${w.ids.join(', ')}\n${w.addr}\n${w.c?w.c.join(', '):''}`,'Карточка скопирована');return}
+  if(el=g('[data-copyall]')){
+    const w=W.find(x=>x.id===el.dataset.copyall);
+    if(w)copy(formatFullWarehouseText(w),'Полная карточка скопирована');
+    return;
+  }
   if(g('[data-close]')||e.target.id==='scrim'){closeSheet();return}
   if(el=g('[data-f]')){const k=el.dataset.f,v=el.dataset.v;if(k==='group'){S.group=v;S.status='all'}else S[k]=S[k]===v?'all':v;render();return}
   if(el=g('[data-view]')){S.view=el.dataset.view;LS.set('wb_nav_view',S.view);render();return}
@@ -1089,6 +1166,7 @@ document.addEventListener('click',async e=>{
   if(el=g('[data-act]')){
     const a=el.dataset.act;
     if(a==='toggleSide'){S.sideCollapsed=!S.sideCollapsed;LS.set('wb_nav_side_col',S.sideCollapsed);applySidebarState()}
+    else if(a==='install')handleInstallClick();
     else if(a==='theme')toggleTheme();
     else if(a==='refresh'){el.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:600});syncData(true)}
     else if(a==='near'){
@@ -1148,6 +1226,7 @@ document.addEventListener('keydown',e=>{
 hydrate(document);
 applySidebarState();
 applyTheme(localStorage.getItem('wb_nav_theme')||(location.hash==='#light'?'light':'dark'));
+if(isStandalone())document.getElementById('installBtn').style.display='none';
 
 if(S.token){
   hideAuth();
