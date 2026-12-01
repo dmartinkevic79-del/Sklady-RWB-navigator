@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://unpkg.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://yandex.ru https://*.yandex.ru; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self';">
 <title>Склады WB — Навигатор сети</title>
 <meta name="theme-color" content="#0a0a10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <style>
 :root{
   --bg:#0a0a10; --bg2:#0f0f17; --surface:#15151f; --surface2:#1c1c28; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
@@ -215,6 +216,8 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
 .folder{border-radius:var(--radius);padding:16px;background:var(--surface);border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;transition:.2s}
 .folder::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,var(--fc),transparent 60%);opacity:.16}
 .folder:hover{transform:translateY(-2px);border-color:var(--fc)}
+.folder.drag-over{border:2px dashed var(--fc);transform:scale(1.02)}
+.folder.drag-over::before{opacity:.3}
 .folder .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 22%,transparent);color:var(--fc);margin-bottom:14px;position:relative;font-size:20px}
 .folder b{display:block;font-size:15px;position:relative}
 .folder span{font-size:12px;color:var(--muted);position:relative}
@@ -222,10 +225,15 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
 .folder .f-edit:hover{color:var(--text)}
 .link{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:.15s;text-decoration:none;color:inherit}
 .link:hover{border-color:var(--line2);transform:translateX(2px)}
+.link[draggable="true"]{cursor:grab}
+.link.dragging{opacity:.45;transform:scale(.98)}
 .link .li{width:42px;height:42px;border-radius:12px;background:rgba(34,197,94,.12);color:var(--green);display:grid;place-items:center;flex-shrink:0;font-size:19px}
 .link b{font-size:14px;display:block}
 .link span{font-size:12.5px;color:var(--muted)}
 .link .l-acts{margin-left:auto;display:flex;align-items:center;gap:6px}
+.link-folder-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);background:var(--surface2);padding:2px 8px;border-radius:6px;margin-top:4px;border-left:3px solid var(--fc,var(--accent))}
+.drop-root{border:1px dashed var(--line2);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--muted);transition:.15s}
+.drop-root.drag-over{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .links{display:flex;flex-direction:column;gap:8px}
 
 /* PROFILE */
@@ -320,7 +328,7 @@ html[data-theme="dark"] .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg
       <h1>Склады WB</h1>
       <p>Введите персональный код доступа</p>
     </div>
-    <input class="pin-input" id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required>
+    <input class="pin-input" id="pinInput" type="password" autocomplete="current-password" placeholder="••••" required>
     <div class="auth-err" id="authErr"></div>
     <button class="btn-pri" id="authBtn" type="submit">Войти</button>
   </form>
@@ -468,11 +476,37 @@ function getDeviceId(){
   return id;
 }
 
+/* Перенос данных из прежней версии навигатора: сессия, избранное, тема.
+   Благодаря этому сотрудникам не придётся заново вводить код после обновления. */
+(function migrateOldStorage(){
+  try{
+    if(!localStorage.getItem('wb_nav_session')){
+      const oldToken=localStorage.getItem('wb_auth_token_v1');
+      if(oldToken&&oldToken.indexOf('st_')===0){
+        LS.set('wb_nav_session',{token:oldToken,user:localStorage.getItem('wb_auth_user_v1')||'',isAdmin:localStorage.getItem('wb_auth_admin_v1')==='1'});
+      }
+    }
+    if(!localStorage.getItem('wb_nav_fav')){
+      const oldFav=LS.get('wb_wh_favorites_v6',null);
+      if(Array.isArray(oldFav)&&oldFav.length)LS.set('wb_nav_fav',oldFav);
+    }
+    if(!localStorage.getItem('wb_nav_fav_links')){
+      const oldFavLinks=LS.get('wb_fav_links_v1',null);
+      if(Array.isArray(oldFavLinks)&&oldFavLinks.length)LS.set('wb_nav_fav_links',oldFavLinks);
+    }
+    if(!localStorage.getItem('wb_nav_theme')){
+      const t=localStorage.getItem('wb_theme_v1');
+      if(t==='light'||t==='dark')localStorage.setItem('wb_nav_theme',t);
+    }
+  }catch{}
+})();
+
 let W=[];
 let LINKS=[];
 let FOLDER_STYLES={};
 let MAP_EMBED_URL='';
 let leafletMap=null;
+let draggingLinkUid='';
 
 const S={
   token:LS.get('wb_nav_session',{}).token||'',
@@ -484,6 +518,7 @@ const S={
   view:LS.get('wb_nav_view','grid'),
   sort:'default',
   fav:new Set(LS.get('wb_nav_fav',[])),
+  favLinks:new Set(LS.get('wb_nav_fav_links',[])),
   notes:LS.get('wb_nav_notes',{}),
   navApp:localStorage.getItem('wb_nav_app')||'',
   sideCollapsed:LS.get('wb_nav_side_col',false),
@@ -535,8 +570,19 @@ async function api(action,payload={}){
     throw new Error('Укажите URL веб-приложения в константе API_URL');
   }
   const body=Object.assign({action,token:S.token,deviceId:getDeviceId()},payload);
-  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-  const data=await res.json();
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),25000);
+  let data;
+  try{
+    const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctrl.signal,cache:'no-store',redirect:'follow'});
+    if(!res.ok)throw new Error('Сервер ответил ошибкой '+res.status);
+    data=await res.json();
+  }catch(e){
+    if(e.name==='AbortError')throw new Error('Сервер не отвечает. Проверьте интернет.');
+    if(e instanceof SyntaxError)throw new Error('Сервер вернул некорректный ответ. Проверьте публикацию скрипта.');
+    if(e.message&&e.message.startsWith('Сервер'))throw e;
+    throw new Error('Нет связи с сервером');
+  }finally{clearTimeout(timer)}
   if(data.revoked&&action!=='auth'){
     clearSession();
     showAuth(data.error||'Сессия истекла. Войдите заново.');
@@ -561,101 +607,125 @@ function gvizToMatrix(gviz){
   return gviz.rows.map(r=>(r.c||[]).map(c=>c&&c.v!=null?String(c.v).trim():''));
 }
 function parseNum(s){
-  const m=String(s||'').replace(/\s+/g,'').replace(',','.').match(/-?\d+(\.\d+)?/);
+  const m=String(s||'').replace(/\s+/g,'').replace(',','.').match(/\d+(\.\d+)?/);
   return m?Math.round(Number(m[0])):0;
 }
-function parseBool(s){
-  const v=String(s||'').trim().toLowerCase();
-  if(!v||v==='нет'||v==='-'||v==='0'||v==='false'||v==='no')return false;
-  return true;
+/** Пустые значения в таблице: "", "-", "---", "n/a" */
+function clean(v){
+  const s=String(v||'').trim().replace(/\.0+$/,'');
+  const l=s.toLowerCase();
+  return (!s||l==='n/a'||/^[-\s]+$/.test(s))?'':s;
 }
-function parseStatus(s){
-  const v=String(s||'').trim().toLowerCase();
-  if(!v)return 'green';
-  if(/закрыт|стоп|отключ|архив|не\s*работ/.test(v))return 'red';
-  if(/ожид|отлож|план|скоро|настрой|запуск|тест|пауз/.test(v))return 'yellow';
-  return 'green';
+const isYes=v=>String(v||'').toLowerCase().includes('да');
+/** Статус как в прежней версии: «Активен» — зелёный, «ожид/отлож» — жёлтый, остальное — красный */
+function parseStatus(raw){
+  const l=String(raw||'').trim().toLowerCase();
+  if(l==='активен'||(l.includes('актив')&&!l.includes('не')))return {status:'green',text:'Активен'};
+  if(l.includes('ож')||l.includes('отлож'))return {status:'yellow',text:raw};
+  return {status:'red',text:raw||'Закрыт'};
 }
 function parseTz(s){
-  const m=String(s||'').match(/([+-]?\d+)/);
-  return m?Number(m[1]):0;
+  const m=String(s||'').match(/([+-]?\s*\d+)/);
+  return m?(parseInt(m[1].replace(/\s+/g,''),10)||0):0;
 }
-function parseCoords(raw,latRaw,lonRaw){
-  if(latRaw&&lonRaw){
-    const la=Number(String(latRaw).replace(',','.')),lo=Number(String(lonRaw).replace(',','.'));
-    if(!isNaN(la)&&!isNaN(lo)&&la&&lo)return [la,lo];
-  }
-  const m=String(raw||'').match(/(-?\d+[.,]\d+)[^\d-]+(-?\d+[.,]\d+)/);
-  if(m)return [Number(m[1].replace(',','.')),Number(m[2].replace(',','.'))];
+/** Координаты: "55.33, 37.54" / "55,33; 37,54" / "55,33,37,54" / "55.33 37.54" */
+function parseCoords(raw){
+  const s=String(raw||'').trim().replace(/\.$/,'');
+  if(!s)return null;
+  let p=[];
+  if(s.includes(';'))p=s.split(';').map(x=>parseFloat(x.trim().replace(',','.')));
+  else if(s.includes(',')){
+    const c=s.split(',').map(x=>x.trim());
+    if(c.length===2)p=c.map(Number);
+    else if(c.length===4)p=[parseFloat(c[0]+'.'+c[1]),parseFloat(c[2]+'.'+c[3])];
+  }else p=s.split(/\s+/).map(x=>parseFloat(x.replace(',','.')));
+  if(p.length===2&&!isNaN(p[0])&&!isNaN(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180&&(p[0]||p[1]))return p;
   return null;
 }
+/** Стабильный ID склада — такой же, как в прежней версии (избранное сохраняется) */
+function hashString(str){let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0}return Math.abs(h).toString(36)}
+const normKey=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+function stableId(title,ids,addr,isMega){
+  return 'wh_'+hashString([isMega?'mega':'std',normKey(title),(ids||[]).join('|'),normKey(addr)].join('::'));
+}
 
+/**
+ * Разбор листов «Склады» / «Склады Мега».
+ * Столбцы фиксированные (как в прежней, проверенной версии):
+ * B — склад (может содержать «(ID: 123)»), C–F — ID блоков, G — код типа, H — маршрутизатор,
+ * I — статус ЛО, J — комментарий, K — совместная площадь, L — часовой пояс, M/N — ФБС и ворота,
+ * O/P — ФБО и ворота, Q — отдел брака, R — формат, S — собственность, T — площадь ЛО,
+ * U — площадь по полу, V — зона СГТ, W — ворота СГТ, X — адрес, Y — координаты.
+ */
 function parseWarehouses(gviz,isMega){
   const rows=gvizToMatrix(gviz);
-  if(rows.length<2)return [];
-  const hdr=rows[0].map(h=>h.toLowerCase());
-  const find=(re)=>hdr.findIndex(h=>re.test(h));
-
-  const idx={
-    title:find(/назван|склад|объект|наимен/),
-    ids:find(/^id|блок|код/),
-    status:find(/статус|состоян/),
-    type:find(/формат|тип\s*склад|^тип$/),
-    own:find(/собств|аренд|владен/),
-    tz:find(/пояс|время|мск|tz/),
-    area:find(/площад.*ло|общ.*площад|^площад/),
-    floor:find(/по\s*полу|пол/),
-    sgt:find(/зон.*сгт|площад.*сгт|сгт.*м|кбт.*м|^сгт$/),
-    // Берём строго столбец W (индекс 22); если колонок меньше — ищем по заголовку
-    gates:rows[0].length>22?22:find(/ворот/),
-    fbo:find(/фбо|fbo/),
-    fbs:find(/фбс|fbs/),
-    brak:find(/брак/),
-    addr:find(/адрес/),
-    coords:find(/коорд|гео|точк/),
-    lat:find(/широт|lat/),
-    lon:find(/долгот|lon/),
-    router:find(/маршрут|роутер/),
-    comment:find(/коммент|примеч|инфо/)
-  };
-  if(idx.title<0)idx.title=0;
+  if(!rows.length)return [];
+  // Строка заголовков — та, где в столбце B написано «Склад»
+  const hdrRow=rows.find(r=>String(r[1]||'').trim().toLowerCase()==='склад')||null;
 
   const out=[];
-  for(let i=1;i<rows.length;i++){
+  for(let i=0;i<rows.length;i++){
     const r=rows[i];
-    const title=r[idx.title]||'';
-    if(!title)continue;
-    const g=k=>idx[k]>=0?(r[idx[k]]||''):'';
-    const ids=g('ids').split(/[,;\/\s]+/).filter(Boolean);
-    const fboRaw=g('fbo'),fbsRaw=g('fbs');
-    const stText=g('status')||'Активен';
-    const extra=[];
-    rows[0].forEach((h,ci)=>{if(h&&r[ci])extra.push([h,r[ci]])});
+    const rawTitle=String(r[1]||'').trim();
+    if(!rawTitle||rawTitle.toLowerCase()==='склад')continue;
 
-    out.push({
-      id:(isMega?'m_':'w_')+i+'_'+title.slice(0,12).replace(/\s+/g,''),
+    const ids=[];
+    (rawTitle.match(/\((?:ID:\s*)?(\d+)\)/gi)||[]).forEach(m=>{const d=m.replace(/\D/g,'');if(d&&!ids.includes(d))ids.push(d)});
+    const title=rawTitle.replace(/\s*\((?:ID:\s*)?\d+\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+    [2,3,4,5].forEach(k=>{const v=clean(r[k]);if(v&&!ids.includes(v))ids.push(v)});
+
+    const st=parseStatus(clean(r[8]));
+    const coordsRaw=clean(r[24]);
+    const addr=clean(r[23]);
+    const w={
+      id:stableId(title,ids,addr,isMega),
       title,ids,mega:isMega,
-      status:parseStatus(stText),statusText:stText,
-      type:g('type')||(isMega?'Мега':'КБТ/СГТ'),
-      own:g('own'),tz:parseTz(g('tz')),
-      area:parseNum(g('area')),floor:parseNum(g('floor')),
-      sgt:parseNum(g('sgt')),gates:parseNum(g('gates')),
-      fbo:parseBool(fboRaw),fboG:/\d/.test(fboRaw)?fboRaw:'',
-      fbs:parseBool(fbsRaw),fbsG:/\d/.test(fbsRaw)?fbsRaw:'',
-      brak:parseBool(g('brak')),
-      addr:g('addr'),
-      c:parseCoords(g('coords'),g('lat'),g('lon')),
-      router:g('router'),comment:g('comment'),
-      extra
-    });
+      status:st.status,statusText:st.text,
+      router:clean(r[7]),comment:clean(r[9]),shared:clean(r[10]),
+      tzRaw:clean(r[11]),tz:parseTz(clean(r[11])),
+      fbs:isYes(r[12]),fbsG:clean(r[13]),
+      fbo:isYes(r[14]),fboG:clean(r[15]),
+      brak:isYes(r[16]),
+      type:clean(r[17]),own:clean(r[18]),
+      area:parseNum(clean(r[19])),floor:parseNum(clean(r[20])),
+      sgt:parseNum(clean(r[21])),gates:parseNum(clean(r[22])),
+      addr,coordsRaw,c:parseCoords(coordsRaw)
+    };
+
+    // Полный список полей для карточки и копирования
+    if(hdrRow){
+      w.extra=[];
+      r.forEach((v,ci)=>{
+        const h=String(hdrRow[ci]||'').trim(),val=clean(v);
+        if(!h||!val||ci===0)return;
+        w.extra.push([h,ci===1?title:val]);
+      });
+    }else{
+      w.extra=[
+        ['Склад',isMega?title+' (Мега)':title],['ID блоков',ids.join(', ')],['Статус ЛО',w.statusText],
+        ['Маршрутизатор',w.router],['Комментарий',w.comment],['Формат',w.type],['Собственность',w.own],
+        ['Часовой пояс',w.tzRaw],['Совместная площадь (СЦ/СК)',w.shared],
+        ['Общая площадь ЛО',w.area?fmtFull(w.area):''],['Площадь по полу',w.floor?fmtFull(w.floor):''],
+        ['Выделенная зона СГТ',w.sgt?fmtFull(w.sgt):''],['Ворота (СГТ)',w.gates||''],
+        ['ФБО',w.fbo?('Да'+(w.fboG?` (ворота ${w.fboG})`:'')):''],['ФБС',w.fbs?('Да'+(w.fbsG?` (ворота ${w.fbsG})`:'')):''],
+        ['Отдел брака',w.brak?'Да':''],['Адрес',addr],['GPS координаты',coordsRaw]
+      ].filter(x=>x[1]);
+    }
+    w.search=[title,isMega?'мега mega':'кбт сгт',ids.join(' '),addr,coordsRaw,w.type,w.own,w.statusText,w.router,w.comment,w.tzRaw].join(' ').toLowerCase();
+    out.push(w);
   }
   return out;
 }
 
+function makeLinkUid(title,url,idx){
+  const base=url?normKey(url):`${normKey(title)}::${idx}`;
+  return 'lnk_'+hashString(base);
+}
 function parseLinks(gviz){
-  return gvizToMatrix(gviz).map(r=>({
-    title:r[0]||'',desc:r[1]||'',url:safeUrl(r[2]),icon:r[3]||'📊',folder:r[5]||''
-  })).filter(l=>l.title);
+  return gvizToMatrix(gviz).map((r,idx)=>{
+    const title=r[0]||'',url=safeUrl(r[2]);
+    return {uid:makeLinkUid(title,url,idx),title,desc:r[1]||'',url,icon:r[3]||'📊',folder:r[5]||''};
+  }).filter(l=>l.title);
 }
 
 function applyPayload(data){
@@ -683,7 +753,14 @@ async function syncData(force=false){
     render();
     if(force)toast('✓ Данные обновлены');
   }catch(e){
-    if(W.length)toast('Офлайн-кэш: '+e.message);
+    if(!S.token)return; // сессия отозвана — уже показан экран входа
+    if(W.length){
+      document.getElementById('pageSub').textContent='Офлайн-режим · данные из кэша';
+      if(force)toast('Нет связи: показаны сохранённые данные');
+    }else{
+      document.getElementById('content').innerHTML=`<div class="empty">${ic('refresh')}<h3>Не удалось загрузить данные</h3><p>${esc(e.message)}</p><button class="btn-pri" style="margin-top:16px" data-act="refresh">Повторить</button></div>`;
+      document.getElementById('pageSub').textContent='Нет связи с сервером';
+    }
   }
 }
 
@@ -755,8 +832,10 @@ function filtered(base){
     if(S.chip==='fbs'&&!w.fbs)return false;
     if(S.chip==='brak'&&!w.brak)return false;
     if(S.chip==='own'&&!/собств/i.test(w.own))return false;
-    const idx=[w.title,w.ids.join(' '),w.addr,w.type,w.statusText,w.own,w.mega?'мега':''].join(' ').toLowerCase();
-    return terms.every(t=>idx.includes(t));
+    if(S.chip==='only_sgt'&&w.type!=='СГТ')return false;
+    if(S.chip==='sk_sgt'&&w.type!=='СК + СГТ')return false;
+    if(S.chip==='sc_sgt'&&w.type!=='СЦ + СГТ')return false;
+    return terms.every(t=>w.search.includes(t));
   });
   if(S.sort==='near'&&S.me)list.sort((a,b)=>dist(S.me,a.c)-dist(S.me,b.c));
   else if(S.sort==='area')list.sort((a,b)=>b.area-a.area);
@@ -772,6 +851,7 @@ function renderChips(){
   const chips=[
     ['group','all','Все',null,base.length],['group','kbt','КБТ/СГТ'],['group','mega','Мега'],
     ['status','green','Активные','var(--green)',c('green')],['status','yellow','Ожидаются','var(--yellow)',c('yellow')],['status','red','Закрытые','var(--red)',c('red')],
+    ['chip','only_sgt','Только СГТ'],['chip','sk_sgt','СК + СГТ'],['chip','sc_sgt','СЦ + СГТ'],
     ['chip','fbo','ФБО'],['chip','fbs','ФБС'],['chip','brak','Отдел брака'],['chip','own','Собственные']
   ];
   document.getElementById('chips').innerHTML=chips.map(([k,v,n,d,num])=>{
@@ -802,7 +882,7 @@ function card(w,i){
     </div>
     <div class="tags">
       ${w.type?`<span class="tag">${esc(w.type)}</span>`:''}
-      <span class="tag b">${ic('clock','i xs')}${liveTime(w.tz)}</span>
+      <span class="tag b" data-tz="${w.tz}">${ic('clock','i xs')}<em style="font-style:normal">${liveTime(w.tz)}</em></span>
       ${w.fbo?`<span class="tag g">ФБО${w.fboG?' · '+esc(w.fboG):''}</span>`:''}
       ${w.fbs?`<span class="tag g">ФБС${w.fbsG?' · '+esc(w.fbsG):''}</span>`:''}
       ${w.brak?`<span class="tag y">Брак</span>`:''}
@@ -856,7 +936,12 @@ function destroyLeaflet(){
 function initLeafletMap(list){
   destroyLeaflet();
   const el=document.getElementById('leafletMap');
-  if(!el||typeof L==='undefined')return;
+  if(!el)return;
+  if(typeof L==='undefined'){
+    el.innerHTML=`<div class="empty">${ic('map')}<h3>Карта загружается…</h3><p>Если карта не появилась, проверьте интернет и откройте вкладку ещё раз</p></div>`;
+    window.addEventListener('load',()=>{if(S.tab==='map'&&typeof L!=='undefined')render()},{once:true});
+    return;
+  }
 
   leafletMap=L.map(el,{zoomControl:true,attributionControl:false}).setView([56.5,52.0],4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(leafletMap);
@@ -907,43 +992,67 @@ function allFolderNames(){
 }
 
 function linksView(){
-  const q=S.q.toLowerCase();
-  const match=l=>!q||(l.title+' '+l.desc+' '+l.folder).toLowerCase().includes(q);
-  const linkHtml=l=>`<div class="link">
-    <div class="li">${esc(l.icon||'📊')}</div>
-    <a href="${esc(l.url||'#')}" target="_blank" rel="noopener" style="flex:1;min-width:0;text-decoration:none;color:inherit">
-      <b>${esc(l.title)}</b><span>${esc(l.desc)}</span>
-    </a>
-    <div class="l-acts">
-      ${S.isAdmin?`<button class="ibtn" style="width:34px;height:34px" data-movelink="${esc(l.title)}" data-moveurl="${esc(l.url)}" title="Переместить в папку">${ic('folder','i sm')}</button>`:''}
-      ${l.url?`<a class="ibtn" style="width:34px;height:34px" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext','i sm')}</a>`:''}
-    </div>
-  </div>`;
+  const terms=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const match=l=>{
+    if(!terms.length)return true;
+    const idx=(l.title+' '+l.desc+' '+l.folder).toLowerCase();
+    return terms.every(t=>idx.includes(t));
+  };
+  const linkHtml=(l,showFolder=false)=>{
+    const pinned=S.favLinks.has(l.uid);
+    const fst=l.folder?(FOLDER_STYLES[l.folder]||{icon:'📁',color:'#cb11ab'}):null;
+    const dragAttr=(S.isAdmin&&l.url)?` draggable="true" data-draglink="${esc(l.uid)}"`:'';
+    return `<div class="link"${dragAttr}>
+      <div class="li">${esc(l.icon||'📊')}</div>
+      <a href="${esc(l.url||'#')}" target="_blank" rel="noopener" style="flex:1;min-width:0;text-decoration:none;color:inherit">
+        <b>${esc(l.title)}</b><span>${esc(l.desc)}</span>
+        ${showFolder&&l.folder?`<div><span class="link-folder-tag" style="--fc:${esc(fst.color||'#cb11ab')}">${esc(fst.icon||'📁')} ${esc(l.folder)}</span></div>`:''}
+      </a>
+      <div class="l-acts">
+        <button class="fav ${pinned?'on':''}" data-favlink="${esc(l.uid)}" title="${pinned?'Открепить':'Закрепить сверху'}" aria-label="Избранная таблица">${ic('star','i sm')}</button>
+        ${S.isAdmin?`<button class="ibtn" style="width:34px;height:34px" data-movelink="${esc(l.title)}" data-moveurl="${esc(l.url)}" title="Переместить в папку">${ic('folder','i sm')}</button>`:''}
+        ${l.url?`<a class="ibtn" style="width:34px;height:34px" href="${esc(l.url)}" target="_blank" rel="noopener">${ic('ext','i sm')}</a>`:''}
+      </div>
+    </div>`;
+  };
+
+  // Глобальный поиск по всем таблицам (включая находящиеся внутри папок)
+  if(terms.length){
+    const matched=LINKS.filter(match);
+    return `<div class="section-h"><h2>Результаты поиска (${matched.length})</h2></div>
+    <div class="links">${matched.length?matched.map(l=>linkHtml(l,true)).join(''):'<div class="empty"><h3>Таблицы не найдены</h3><p>Попробуйте изменить запрос</p></div>'}</div>`;
+  }
 
   if(S.folder){
     const st=FOLDER_STYLES[S.folder]||{icon:'📁',color:'#cb11ab'};
-    const list=LINKS.filter(l=>l.folder===S.folder&&match(l));
+    const list=LINKS.filter(l=>l.folder===S.folder);
     return `<div class="section-h">
       <button class="chip" data-folder="">${ic('chevL','i sm')}Назад</button>
       <h2 style="display:flex;align-items:center;gap:8px">${esc(st.icon||'📁')} ${esc(S.folder)}</h2>
-      ${S.isAdmin?`<button class="chip" data-editfolder="${esc(S.folder)}">${ic('edit','i sm')}Изменить</button>`:'<span></span>'}
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        ${S.isAdmin?`<div class="drop-root" data-droproot="">📤 Перетяните сюда, чтобы убрать из папки</div>`:''}
+        ${S.isAdmin?`<button class="chip" data-editfolder="${esc(S.folder)}">${ic('edit','i sm')}Изменить</button>`:''}
+      </div>
     </div>
-    <div class="links">${list.length?list.map(linkHtml).join(''):'<div class="empty"><h3>В папке пока пусто</h3></div>'}</div>`;
+    <div class="links">${list.length?list.map(l=>linkHtml(l,false)).join(''):'<div class="empty"><h3>В папке пока пусто</h3><p>Перетяните сюда таблицы или переместите через кнопку папки</p></div>'}</div>`;
   }
 
+  const pinnedLinks=LINKS.filter(l=>S.favLinks.has(l.uid));
   const folders=allFolderNames();
-  const rootLinks=LINKS.filter(l=>!l.folder&&match(l));
-  return `<div class="section-h"><h2>Папки</h2>${S.isAdmin?`<button class="chip active" data-editfolder="">${ic('plus','i sm')}Новая папка</button>`:''}</div>
+  const rootLinks=LINKS.filter(l=>!l.folder&&!S.favLinks.has(l.uid));
+  return `${pinnedLinks.length?`<div class="section-h"><h2>Закреплённые</h2></div>
+  <div class="links" style="margin-bottom:22px">${pinnedLinks.map(l=>linkHtml(l,true)).join('')}</div>`:''}
+  <div class="section-h"><h2>Папки</h2>${S.isAdmin?`<button class="chip active" data-editfolder="">${ic('plus','i sm')}Новая папка</button>`:''}</div>
   ${folders.length?`<div class="folders">${folders.map(n=>{
     const st=FOLDER_STYLES[n]||{icon:'📁',color:'#8b5cf6'};
     const cnt=LINKS.filter(l=>l.folder===n).length;
-    return `<div class="folder" style="--fc:${esc(st.color||'#8b5cf6')}" data-folder="${esc(n)}">
+    return `<div class="folder" style="--fc:${esc(st.color||'#8b5cf6')}" data-folder="${esc(n)}" data-dropfolder="${esc(n)}">
       ${S.isAdmin?`<button class="f-edit" data-editfolder="${esc(n)}" title="Настроить папку">${ic('edit','i xs')}</button>`:''}
       <div class="fi">${esc(st.icon||'📁')}</div><b>${esc(n)}</b><span>Таблиц: ${cnt}</span>
     </div>`;
   }).join('')}</div>`:''}
   <div class="section-h"><h2>Без папки</h2></div>
-  <div class="links">${rootLinks.length?rootLinks.map(linkHtml).join(''):'<div class="empty"><h3>Нет таблиц</h3></div>'}</div>`;
+  <div class="links">${rootLinks.length?rootLinks.map(l=>linkHtml(l,false)).join(''):'<div class="empty"><h3>Нет таблиц</h3></div>'}</div>`;
 }
 
 /* ---------- ПРОФИЛЬ ---------- */
@@ -1070,7 +1179,7 @@ function openUserForm(rowNum){
         <option value="заблокирован" ${u.blocked?'selected':''}>заблокирован</option>
       </select></div>
       <div class="fld"><label>Роль</label><select name="role">
-        <option value="" ${!u.isAdmin?'selected':''}>Сотрудник</option>
+        <option value="сотрудник" ${!u.isAdmin?'selected':''}>Сотрудник</option>
         <option value="админ" ${u.isAdmin?'selected':''}>Админ</option>
       </select></div>
       <div class="fld"><label>Доступ к таблицам (через запятую или «все»)</label><input name="tables" value="${esc(u.tables)}"></div>
@@ -1110,7 +1219,19 @@ function openMoveLinkSheet(title,url){
 
 /* ---------- УТИЛИТЫ ---------- */
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function copy(v,m){navigator.clipboard?.writeText(String(v)).catch(()=>{});toast(m||'Скопировано')}
+function copy(v,m){
+  const text=String(v);
+  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(m||'Скопировано')}catch{toast('Не удалось скопировать')}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>toast(m||'Скопировано')).catch(fallback);
+  else fallback();
+}
+async function shareApp(){
+  const url=location.origin+location.pathname;
+  try{
+    if(navigator.share){await navigator.share({title:'Склады WB — Навигатор',text:'Навигатор по складам WB',url});return}
+  }catch(e){if(e.name==='AbortError')return}
+  copy(url,'Ссылка на приложение скопирована');
+}
 function applyTheme(t){
   document.documentElement.dataset.theme=t;
   document.querySelector('meta[name=theme-color]').content=t==='light'?'#f4f4f7':'#0a0a10';
@@ -1131,6 +1252,13 @@ document.addEventListener('click',async e=>{
     toast(S.fav.has(id)?'★ Добавлено в избранное':'Удалено из избранного');
     const sheetOpen=document.getElementById('sheet').classList.contains('on');
     render();if(sheetOpen&&document.querySelector('[data-copyall]'))openWh(id);return;
+  }
+  if(el=g('[data-favlink]')){
+    e.stopPropagation();const uid=el.dataset.favlink;
+    S.favLinks.has(uid)?S.favLinks.delete(uid):S.favLinks.add(uid);
+    LS.set('wb_nav_fav_links',[...S.favLinks]);
+    toast(S.favLinks.has(uid)?'★ Таблица закреплена сверху':'Таблица откреплена');
+    render();return;
   }
   if(el=g('[data-go]')){e.stopPropagation();openNavPicker(el.dataset.go);return}
   if(el=g('[data-navapp]')){
@@ -1155,13 +1283,20 @@ document.addEventListener('click',async e=>{
   if(el=g('[data-editfolder]')){e.stopPropagation();openFolderForm(el.dataset.editfolder);return}
   if(el=g('[data-delfolder]')){
     const name=el.dataset.delfolder;
-    const res=await api('saveFolderMeta',{oldName:name,deleteFolder:true});
-    if(res.ok){closeSheet();S.folder='';await syncData(true);toast('Папка удалена')}else toast(res.error||'Ошибка');return;
+    if(!confirm(`Удалить папку «${name}»?\nСами таблицы не удалятся — они перейдут в раздел «Без папки».`))return;
+    await withBusy(el,async()=>{
+      const res=await api('saveFolderMeta',{oldName:name,deleteFolder:true});
+      if(res.ok){closeSheet();S.folder='';await syncData(true);toast('Папка удалена')}else toast(res.error||'Ошибка');
+    });
+    return;
   }
   if(el=g('[data-movelink]')){e.stopPropagation();openMoveLinkSheet(el.dataset.movelink,el.dataset.moveurl);return}
   if(el=g('[data-domove]')){
-    const res=await api('moveLinkToFolder',{title:el.dataset.mtitle,url:el.dataset.murl,folder:el.dataset.domove});
-    if(res.ok){closeSheet();await syncData(true);toast('Таблица перемещена')}else toast(res.error||'Ошибка');return;
+    await withBusy(el,async()=>{
+      const res=await api('moveLinkToFolder',{title:el.dataset.mtitle,url:el.dataset.murl,folder:el.dataset.domove});
+      if(res.ok){closeSheet();await syncData(true);toast('Таблица перемещена')}else toast(res.error||'Ошибка');
+    });
+    return;
   }
   if(el=g('[data-folder]')){S.folder=el.dataset.folder;render();return}
   if(el=g('[data-edituser]')){openUserForm(el.dataset.edituser);return}
@@ -1182,7 +1317,7 @@ document.addEventListener('click',async e=>{
     }
     else if(a==='users')openUsersSheet();
     else if(a==='resetnav'){S.navApp='';localStorage.removeItem('wb_nav_app');render();toast('Выбор навигатора сброшен')}
-    else if(a==='share')copy(location.href,'Ссылка на приложение скопирована');
+    else if(a==='share')shareApp();
     else if(a==='logout'){
       try{await api('logout')}catch{}
       clearSession();W=[];LINKS=[];destroyLeaflet();showAuth();toast('Вы вышли из аккаунта');
@@ -1192,19 +1327,75 @@ document.addEventListener('click',async e=>{
   if(el=g('[data-wh]')){openWh(el.dataset.wh);return}
 });
 
+async function withBusy(btn,fn){
+  if(btn&&btn.disabled)return;
+  if(btn)btn.disabled=true;
+  try{await fn()}
+  catch(ex){toast(ex.message||'Ошибка связи с сервером')}
+  finally{if(btn)btn.disabled=false}
+}
+
 document.addEventListener('submit',async e=>{
   if(e.target.id==='userForm'){
     e.preventDefault();
+    const btn=e.target.querySelector('[type="submit"]');
     const fd=Object.fromEntries(new FormData(e.target));
-    const res=await api('saveUser',fd);
-    if(res.ok){toast('Сотрудник сохранён');openUsersSheet()}else toast(res.error||'Ошибка');
+    await withBusy(btn,async()=>{
+      const res=await api('saveUser',fd);
+      if(res.ok){toast('Сотрудник сохранён');openUsersSheet()}else toast(res.error||'Ошибка');
+    });
   }
   if(e.target.id==='folderForm'){
     e.preventDefault();
+    const btn=e.target.querySelector('[type="submit"]');
     const fd=Object.fromEntries(new FormData(e.target));
-    const res=await api('saveFolderMeta',fd);
-    if(res.ok){closeSheet();await syncData(true);toast('Папка сохранена')}else toast(res.error||'Ошибка');
+    await withBusy(btn,async()=>{
+      const res=await api('saveFolderMeta',fd);
+      if(res.ok){closeSheet();await syncData(true);toast('Папка сохранена')}else toast(res.error||'Ошибка');
+    });
   }
+});
+
+/* Drag-and-drop таблиц в папки (для администратора) */
+document.addEventListener('dragstart',e=>{
+  const item=e.target.closest('[data-draglink]');
+  if(!item||!S.isAdmin)return;
+  draggingLinkUid=item.dataset.draglink;
+  item.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',draggingLinkUid);
+});
+document.addEventListener('dragend',()=>{
+  draggingLinkUid='';
+  document.querySelectorAll('.dragging,.drag-over').forEach(el=>el.classList.remove('dragging','drag-over'));
+});
+document.addEventListener('dragover',e=>{
+  if(!S.isAdmin)return;
+  const zone=e.target.closest('[data-dropfolder],[data-droproot]');
+  if(!zone)return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect='move';
+  zone.classList.add('drag-over');
+});
+document.addEventListener('dragleave',e=>{
+  const zone=e.target.closest('[data-dropfolder],[data-droproot]');
+  if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove('drag-over');
+});
+document.addEventListener('drop',async e=>{
+  if(!S.isAdmin)return;
+  const zone=e.target.closest('[data-dropfolder],[data-droproot]');
+  if(!zone)return;
+  e.preventDefault();
+  zone.classList.remove('drag-over');
+  const uid=draggingLinkUid||e.dataTransfer.getData('text/plain');
+  const link=LINKS.find(l=>l.uid===uid);
+  if(!link)return;
+  const targetFolder=zone.hasAttribute('data-droproot')?'':(zone.dataset.dropfolder||'');
+  if((link.folder||'')===targetFolder)return;
+  await withBusy(null,async()=>{
+    const res=await api('moveLinkToFolder',{title:link.title,url:link.url,folder:targetFolder});
+    if(res.ok){await syncData(true);toast(targetFolder?`Перемещено в «${targetFolder}»`:'Убрано из папки')}else toast(res.error||'Ошибка');
+  });
 });
 
 document.addEventListener('change',e=>{if(e.target.id==='sort'){S.sort=e.target.value;render()}});
@@ -1240,7 +1431,10 @@ if(S.token){
 }else{
   showAuth();
 }
-setInterval(()=>{if(S.token&&(S.tab==='wh'||S.tab==='fav')&&!document.getElementById('sheet').classList.contains('on')&&document.activeElement.id!=='q')render()},60000);
+/* Раз в минуту обновляем только «местное время» на карточках, без перерисовки всего экрана */
+setInterval(()=>{document.querySelectorAll('.tag.b[data-tz] em').forEach(el=>{el.textContent=liveTime(Number(el.parentElement.dataset.tz))})},60000);
+/* При возвращении в приложение (после 5+ минут) тихо подтягиваем свежие данные */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.token&&Date.now()-S.updatedAt>5*60e3)syncData(false)});
 </script>
 </body>
 </html>
